@@ -1,0 +1,657 @@
+/**
+ * THE DAILY DEVELOPER - NEWSPAPER CORE APPLICATION SCRIPT
+ * Manages typography audio engine, theme selector, date & weather feeds,
+ * telegram dispatch system, reading progress, and print edition triggers.
+ */
+
+// --------------------------------------------------
+// 1. Web Audio Sound Engine (Zero external dependencies)
+// --------------------------------------------------
+class NewspaperSoundEngine {
+  constructor() {
+    this.audioCtx = null;
+    this.enabled = true;
+    this.profile = 'pop'; // 'pop', 'typewriter', 'mechanical', 'chime', 'retro'
+    this.init();
+  }
+
+  init() {
+    const savedEnabled = localStorage.getItem('newspaper_sound_enabled');
+    if (savedEnabled !== null) {
+      this.enabled = savedEnabled === 'true';
+    } else {
+      this.enabled = true;
+    }
+    const savedProfile = localStorage.getItem('newspaper_sound_profile');
+    if (savedProfile) {
+      this.profile = savedProfile;
+    }
+    this.updateUI();
+  }
+
+  setProfile(profile) {
+    this.profile = profile;
+    localStorage.setItem('newspaper_sound_profile', profile);
+    this.updateUI();
+    if (this.enabled) {
+      this.playKey();
+    }
+    const labels = {
+      pop: '🫧 Soft Pop & Bubble',
+      typewriter: '🖨️ Vintage Press Typewriter',
+      mechanical: '⌨️ Tactile Mechanical Keyboard',
+      chime: '🔔 Gentle Harmonic Chime',
+      retro: '🕹️ 8-Bit Arcade Blip'
+    };
+    window.showToast && window.showToast(`Sound Mode: ${labels[profile] || profile}`);
+  }
+
+  getAudioContext() {
+    if (!this.audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) {
+        this.audioCtx = new AudioContext();
+      }
+    }
+    if (this.audioCtx && this.audioCtx.state === 'suspended') {
+      this.audioCtx.resume();
+    }
+    return this.audioCtx;
+  }
+
+  toggle() {
+    this.enabled = !this.enabled;
+    localStorage.setItem('newspaper_sound_enabled', this.enabled);
+    this.updateUI();
+    if (this.enabled) {
+      this.playBell();
+      window.showToast && window.showToast('🔊 Press Sound Effects: Enabled');
+    } else {
+      window.showToast && window.showToast('🔇 Press Sound Effects: Muted');
+    }
+  }
+
+  updateUI() {
+    const btn = document.getElementById('btnToggleSound');
+    if (btn) {
+      if (this.enabled) {
+        btn.classList.add('active');
+        btn.innerHTML = '<i class="bi bi-volume-up-fill"></i> Sound: ON';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '<i class="bi bi-volume-mute-fill"></i> Sound: OFF';
+      }
+    }
+    const select = document.getElementById('soundProfileSelect');
+    if (select && select.value !== this.profile) {
+      select.value = this.profile;
+    }
+  }
+
+  // 1. Regular Click / Key Press
+  playKey() {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      if (this.profile === 'pop') {
+        // Soft round modern UI bubble / pop
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const baseFreq = 540 + Math.random() * 60;
+        osc.frequency.setValueAtTime(baseFreq, t);
+        osc.frequency.exponentialRampToValueAtTime(190, t + 0.032);
+
+        gain.gain.setValueAtTime(0.2, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.04);
+      }
+      else if (this.profile === 'typewriter') {
+        // High quality multi-layer vintage typewriter strike
+        const bufferSize = Math.floor(ctx.sampleRate * 0.015);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const nFilter = ctx.createBiquadFilter();
+        nFilter.type = 'bandpass';
+        nFilter.frequency.setValueAtTime(3200, t);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.18, t);
+        noise.connect(nFilter);
+        nFilter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(t);
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240 + Math.random() * 60, t);
+        osc.frequency.exponentialRampToValueAtTime(60, t + 0.03);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.04);
+      }
+      else if (this.profile === 'mechanical') {
+        // Tactile Mechanical Keyboard Click
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(1800, t);
+        osc1.frequency.exponentialRampToValueAtTime(300, t + 0.012);
+        gain1.gain.setValueAtTime(0.22, t);
+        gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.015);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(t);
+        osc1.stop(t + 0.02);
+
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(160, t + 0.006);
+        osc2.frequency.exponentialRampToValueAtTime(50, t + 0.03);
+        gain2.gain.setValueAtTime(0.18, t + 0.006);
+        gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(t + 0.006);
+        osc2.stop(t + 0.035);
+      }
+      else if (this.profile === 'chime') {
+        // Wooden marimba / acoustic chime note
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.00]; // C5, D5, E5, G5, A5
+        const freq = notes[Math.floor(Math.random() * notes.length)];
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.13);
+      }
+      else if (this.profile === 'retro') {
+        // 8-Bit Arcade blip
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(440, t);
+        osc.frequency.setValueAtTime(880, t + 0.02);
+        gain.gain.setValueAtTime(0.1, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.05);
+      }
+    } catch (e) {
+      console.warn('Audio synthesis error:', e);
+    }
+  }
+
+  // 2. Carriage Return Bell / Action Confirmation
+  playBell() {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      if (this.profile === 'pop' || this.profile === 'mechanical') {
+        [659.25, 880.00].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t + i * 0.04);
+          gain.gain.setValueAtTime(0.2, t + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.04 + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t + i * 0.04);
+          osc.stop(t + i * 0.04 + 0.35);
+        });
+      }
+      else if (this.profile === 'typewriter') {
+        [2093.00, 2637.02].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.18, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.55);
+        });
+      }
+      else if (this.profile === 'chime') {
+        [1046.50, 1318.51, 1567.98].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t + idx * 0.05);
+          gain.gain.setValueAtTime(0.15, t + idx * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.05 + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t + idx * 0.05);
+          osc.stop(t + idx * 0.05 + 0.65);
+        });
+      }
+      else if (this.profile === 'retro') {
+        [440, 554.37, 659.25, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, t + idx * 0.06);
+          gain.gain.setValueAtTime(0.12, t + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.06 + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t + idx * 0.06);
+          osc.stop(t + idx * 0.06 + 0.09);
+        });
+      }
+    } catch (e) {
+      console.warn('Audio synthesis error:', e);
+    }
+  }
+
+  // 3. Success Fanfare (Project Submissions & Telegrams)
+  playSuccess() {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const chord = [523.25, 659.25, 783.99, 1046.50]; // C Major
+      chord.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = this.profile === 'retro' ? 'square' : 'sine';
+        osc.frequency.setValueAtTime(freq, t + idx * 0.08);
+        gain.gain.setValueAtTime(0.2, t + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.08 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t + idx * 0.08);
+        osc.stop(t + idx * 0.08 + 0.5);
+      });
+    } catch (e) {
+      console.warn('Audio synthesis error:', e);
+    }
+  }
+
+  // 4. Subtle Paper Rustle
+  playRustle() {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const bufferSize = Math.floor(ctx.sampleRate * 0.08);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400, t);
+      filter.Q.setValueAtTime(1.8, t);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      whiteNoise.start(t);
+      whiteNoise.stop(t + 0.085);
+    } catch (e) {
+      console.warn('Audio synthesis error:', e);
+    }
+  }
+}
+
+// --------------------------------------------------
+// 2. Global Helper: Toast Notifications
+// --------------------------------------------------
+window.showToast = function (message, duration = 3500) {
+  let toast = document.getElementById('newspaperToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'newspaperToast';
+    toast.className = 'newspaper-toast';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `<i class="bi bi-newspaper me-2"></i> ${message}`;
+  toast.classList.add('show');
+
+  if (window._toastTimeout) clearTimeout(window._toastTimeout);
+  window._toastTimeout = setTimeout(() => {
+    toast.classList.remove('show');
+  }, duration);
+};
+
+// --------------------------------------------------
+// 3. Application Initialization & Interactivity
+// --------------------------------------------------
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize Sound Engine
+  window.appSound = new NewspaperSoundEngine();
+
+  // Attach sound click listeners to buttons & inputs
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, .nav-link, .btn-press-control, .btn-card-action')) {
+      window.appSound.playKey();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea')) {
+      if (e.key === 'Enter') {
+        window.appSound.playBell();
+      } else {
+        window.appSound.playKey();
+      }
+    }
+  });
+
+  // Sound toggle button
+  const soundBtn = document.getElementById('btnToggleSound');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => window.appSound.toggle());
+  }
+
+  // Sound profile select dropdown
+  const profileSelect = document.getElementById('soundProfileSelect');
+  if (profileSelect) {
+    profileSelect.addEventListener('change', (e) => {
+      window.appSound.setProfile(e.target.value);
+    });
+  }
+
+  // Mobile Navigation Auto-Collapse
+  const navLinks = document.querySelectorAll('.newspaper-nav-bar .nav-link');
+  const navCollapse = document.getElementById('navEditorialMenu');
+  if (navCollapse && window.bootstrap) {
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 992) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+          if (bsCollapse) {
+            bsCollapse.hide();
+          }
+        }
+      });
+    });
+  }
+
+  // --------------------------------------------------
+  // 4. Edition Date, Volume, and Live Weather Feed
+  // --------------------------------------------------
+  const today = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const dateFormatted = today.toLocaleDateString('en-US', options);
+
+  const dateEl = document.getElementById('mastheadCurrentDate');
+  if (dateEl) dateEl.textContent = dateFormatted;
+
+  const editionDateEl = document.getElementById('editionBannerDate');
+  if (editionDateEl) editionDateEl.textContent = `${today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase()}`;
+
+  // Issue Number Calculation (e.g. Vol. LXXIV, No. 240)
+  const startOfYear = new Date(today.getFullYear(), 0, 1);
+  const dayOfYear = Math.floor((today - startOfYear) / (1000 * 60 * 60 * 24)) + 1;
+  const issueNumberEl = document.getElementById('mastheadIssueNumber');
+  if (issueNumberEl) {
+    issueNumberEl.textContent = `VOL. ${today.getFullYear() - 1950} • NO. ${dayOfYear}`;
+  }
+
+  // Simulated Weather Widget
+  const weatherEl = document.getElementById('mastheadWeather');
+  if (weatherEl) {
+    const forecasts = [
+      '⛅ 72°F • Mild with a high probability of clean commits',
+      '☀️ 76°F • Clear skies over production servers',
+      '🌤️ 68°F • Optimal humidity for uninterrupted coding',
+      '⚡ 74°F • Rapid compilation storm approaching'
+    ];
+    const picked = forecasts[dayOfYear % forecasts.length];
+    weatherEl.innerHTML = `<i class="bi bi-cloud-sun me-1"></i> ${picked}`;
+  }
+
+  // --------------------------------------------------
+  // 5. Theme Switcher (Morning Broadsheet / Sepia / Dark)
+  // --------------------------------------------------
+  const themeButtons = document.querySelectorAll('[data-set-theme]');
+  const currentTheme = localStorage.getItem('newspaper_theme') || 'light';
+
+  function applyTheme(themeName) {
+    if (themeName === 'light') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', themeName);
+    }
+    localStorage.setItem('newspaper_theme', themeName);
+
+    themeButtons.forEach(btn => {
+      if (btn.getAttribute('data-set-theme') === themeName) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  applyTheme(currentTheme);
+
+  themeButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const theme = e.currentTarget.getAttribute('data-set-theme');
+      applyTheme(theme);
+      window.appSound.playRustle();
+      window.showToast(`📰 Palette set to: ${e.currentTarget.textContent.trim()}`);
+    });
+  });
+
+  // --------------------------------------------------
+  // 6. Font Size Accessibility Scaler (A- / A / A+)
+  // --------------------------------------------------
+  const fontSizes = {
+    small: '14px',
+    normal: '16px',
+    large: '18px'
+  };
+
+  let currentSize = localStorage.getItem('newspaper_font_size') || 'normal';
+  document.documentElement.style.setProperty('--font-base-size', fontSizes[currentSize] || '16px');
+
+  document.querySelectorAll('[data-font-size]').forEach(btn => {
+    if (btn.getAttribute('data-font-size') === currentSize) btn.classList.add('active');
+
+    btn.addEventListener('click', (e) => {
+      const size = e.currentTarget.getAttribute('data-font-size');
+      document.documentElement.style.setProperty('--font-base-size', fontSizes[size]);
+      localStorage.setItem('newspaper_font_size', size);
+
+      document.querySelectorAll('[data-font-size]').forEach(b => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      window.appSound.playKey();
+    });
+  });
+
+  // --------------------------------------------------
+  // 7. Print Edition Handler
+  // --------------------------------------------------
+  const printBtn = document.getElementById('btnPrintEdition');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      window.appSound.playBell();
+      window.print();
+    });
+  }
+
+  // --------------------------------------------------
+  // 8. Reading Progress Bar, Sticky Nav State & ScrollSpy
+  // --------------------------------------------------
+  const progressBar = document.getElementById('readingProgressBar');
+  const backToTopBtn = document.getElementById('btnBackToTop');
+  const navbar = document.getElementById('newspaperNav');
+  const sections = document.querySelectorAll('section.newspaper-section');
+  const navItems = document.querySelectorAll('.newspaper-nav-bar .nav-link');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+
+    if (progressBar) {
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }
+
+    if (navbar) {
+      if (scrollTop > 180) {
+        navbar.classList.add('is-scrolled');
+      } else {
+        navbar.classList.remove('is-scrolled');
+      }
+    }
+
+    if (backToTopBtn) {
+      if (scrollTop > 450) {
+        backToTopBtn.style.display = 'flex';
+      } else {
+        backToTopBtn.style.display = 'none';
+      }
+    }
+
+    // ScrollSpy active link detection
+    let currentActiveSec = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      const sectionHeight = section.clientHeight;
+      if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
+        currentActiveSec = section.getAttribute('id');
+      }
+    });
+
+    if (currentActiveSec) {
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${currentActiveSec}`) {
+          item.classList.add('active');
+        }
+      });
+    }
+  });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.appSound.playRustle();
+    });
+  }
+
+  // --------------------------------------------------
+  // 9. Interactive Skill Cards Hover Sound Feedback
+  // --------------------------------------------------
+  const skillCards = document.querySelectorAll('.newspaper-skill-card');
+  skillCards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      window.appSound && window.appSound.playKey();
+    });
+  });
+
+  // --------------------------------------------------
+  // 10. Contact Telegram Dispatch Form & Modal Receipt
+  // --------------------------------------------------
+  const contactForm = document.getElementById('contactTelegramForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('senderName')?.value.trim();
+      const email = document.getElementById('senderEmail')?.value.trim();
+      const subject = document.getElementById('telegramSubject')?.value.trim();
+      const priority = document.getElementById('telegramPriority')?.value || 'ROUTINE DISPATCH';
+      const message = document.getElementById('telegramMessage')?.value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please complete all required telegraphic fields.');
+        return;
+      }
+
+      // Generate random dispatch wire ID
+      const wireId = 'WIRE-' + Math.floor(100000 + Math.random() * 900000);
+      const timestamp = new Date().toUTCString();
+
+      // Populate telegram receipt modal
+      const receiptWireId = document.getElementById('receiptWireId');
+      const receiptSender = document.getElementById('receiptSender');
+      const receiptEmail = document.getElementById('receiptEmail');
+      const receiptSubject = document.getElementById('receiptSubject');
+      const receiptPriority = document.getElementById('receiptPriority');
+      const receiptMessage = document.getElementById('receiptMessage');
+      const receiptTime = document.getElementById('receiptTimestamp');
+
+      if (receiptWireId) receiptWireId.textContent = wireId;
+      if (receiptSender) receiptSender.textContent = name;
+      if (receiptEmail) receiptEmail.textContent = email;
+      if (receiptSubject) receiptSubject.textContent = subject || 'EDITORIAL INQUIRY';
+      if (receiptPriority) receiptPriority.textContent = priority.toUpperCase();
+      if (receiptMessage) receiptMessage.textContent = message;
+      if (receiptTime) receiptTime.textContent = timestamp;
+
+      // Play bell & show modal
+      window.appSound.playBell();
+
+      const modalEl = document.getElementById('telegramReceiptModal');
+      if (modalEl && window.bootstrap) {
+        const bsModal = new bootstrap.Modal(modalEl);
+        bsModal.show();
+      }
+
+      window.showToast(`⚡ Telegram dispatched! Tracking ID: ${wireId}`);
+      contactForm.reset();
+    });
+  }
+
+  // Copy tracking ID button
+  const copyWireBtn = document.getElementById('btnCopyWireId');
+  if (copyWireBtn) {
+    copyWireBtn.addEventListener('click', () => {
+      const wireIdText = document.getElementById('receiptWireId')?.textContent;
+      if (wireIdText) {
+        navigator.clipboard.writeText(wireIdText).then(() => {
+          window.showToast('📋 Dispatch Tracking ID copied to clipboard!');
+          window.appSound.playKey();
+        });
+      }
+    });
+  }
+
+  // Print Telegram Receipt button
+  const printTelegramBtn = document.getElementById('btnPrintTelegramReceipt');
+  if (printTelegramBtn) {
+    printTelegramBtn.addEventListener('click', () => {
+      window.appSound.playBell();
+      window.print();
+    });
+  }
+});

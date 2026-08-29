@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jebin Joseph</title>
+  <meta name="description"
+    content="An authentic broadsheet newspaper styled portfolio for Jebin Joseph, showcasing full-stack engineering, AI development, projects, academic chronicles, classified skills, and telegram contact.">
+  <meta name="author" content="Jebin Joseph">
+
+  <!-- Google Fonts for Authentic Broadsheet Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=UnifrakturMaguntia&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Devicon for Comprehensive Tech Stack Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+  <!-- Custom Newspaper Design Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div id="readingProgressBar" aria-hidden="true"></div>
+
+  <!-- Newspaper Container -->
+  <div class="newspaper-wrapper">
+
+    <!-- --------------------------------------------------
+         TOP EDITION TOOLBAR & CONTROLS
+         -------------------------------------------------- -->
+    <header class="top-edition-bar" aria-label="Edition Controls and Weather">
+      <div class="edition-meta">
+        <span class="edition-badge"><i class="bi bi-award-fill me-1"></i>JEBIN JOSEPH J P</span>
+        <span id="mastheadCurrentDate"><i class="bi bi-calendar-event me-1"></i> Loading Date...</span>
+        <span id="mastheadIssueNumber" class="d-none d-md-inline font-monospace"><i class="bi bi-journal-text me-1"></i>
+          VOL. 76 • NO. 240</span>
+        <span id="mastheadWeather"><i class="bi bi-cloud-sun me-1"></i> 72°F • Mild with a chance of clean
+          commits</span>
+      </div>
+
+      <div class="edition-controls">
+        <!-- Theme Switcher -->
+        <div class="btn-group" role="group" aria-label="Newspaper Theme Palette">
+          <button type="button" class="btn-press-control active" data-set-theme="light"
+            title="Morning Broadsheet Light">
+            📰 Morning
+          </button>
+          <button type="button" class="btn-press-control" data-set-theme="sepia" title="Vintage Antique Sepia">
+            📜 Sepia
+          </button>
+          <button type="button" class="btn-press-control" data-set-theme="dark" title="Midnight Press Dark Mode">
+            🌑 Midnight
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- --------------------------------------------------
+         NEWSPAPER MASTHEAD
+         -------------------------------------------------- -->
+    <div class="newspaper-masthead">
+      <div class="masthead-sub-top">Dear Hiring Team I'm</div>
+      <h1 class="masthead-title">JEBIN JOSEPH J P</h1>
+      <p class="masthead-motto">"Full-Stack Django Developer, Web Designer, Front-End Creator, and Coding Teacher with a
+        strong interest in building modern, responsive, and user-friendly web applications."</p>
+    </div>
+
+    <!-- Sub-Masthead Direct Coordinates Banner (Mobile, Gmail, Git, Address) -->
+    <div class="issue-info-banner" aria-label="Direct Contact Coordinates">
+      <span class="banner-item">
+        <i class="bi bi-telephone-fill text-danger me-1"></i>
+        <a href="tel:+919487851243" class="banner-link" title="Direct Telephone Wire">+91 94878 51243</a>
+      </span>
+      <span class="banner-bullet d-none d-md-inline" aria-hidden="true">•</span>
+      <span class="banner-item">
+        <i class="bi bi-envelope-at-fill text-danger me-1"></i>
+        <a href="mailto:kmt4543@gmail.com" class="banner-link" title="Electronic Mail Dispatch">kmt4543@gmail.com</a>
+      </span>
+      <span class="banner-bullet d-none d-md-inline" aria-hidden="true">•</span>
+      <span class="banner-item">
+        <i class="bi bi-github me-1"></i>
+        <a href="https://github.com/Jebindevp" target="_blank" rel="noopener" class="banner-link"
+          title="GitHub Code Archive">github.com/JebinDevp</a>
+      </span>
+      <span class="banner-bullet d-none d-md-inline" aria-hidden="true">•</span>
+      <span class="banner-item">
+        <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+        <span>Kanya kumari, Tamil Nadu, India</span>
+      </span>
+    </div>
+
+    <!-- --------------------------------------------------
+         BREAKING NEWS TICKER - DEVELOPMENT & WEBSITE CREATION SERVICES
+         -------------------------------------------------- -->
+    <div class="breaking-news-bar" aria-label="Breaking Dispatches Ticker">
+      <div class="ticker-label">
+        <i class="bi bi-lightning-fill"></i> Services Wire
+      </div>
+      <div class="ticker-content-track">
+        <div class="ticker-items">
+          <span> WEBSITE CREATION</span>
+          <span class="ticker-bullet">◆</span>
+          <span>100% RESPONSIVE ARCHITECTURE</span>
+          <span class="ticker-bullet">◆</span>
+          <span>DJANGO FULL-STACK WEB APPLICATIONS</span>
+          <span class="ticker-bullet">◆</span>
+          <span>MS - OFFICE</span>
+          <span class="ticker-bullet">◆</span>
+          <span>CUSTOM BACKEND & API INTEGRATION</span>
+          <span class="ticker-bullet">◆</span>
+          <span>CODING TEACHER</span>
+          <span class="ticker-bullet">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------
+         EDITORIAL NAVIGATION RIBBON
+         -------------------------------------------------- -->
+    <nav class="navbar navbar-expand-lg newspaper-nav-bar" id="newspaperNav" aria-label="Gazette Section Navigation">
+      <div class="container-fluid px-0">
+        <a class="navbar-brand d-lg-none px-3 font-monospace fw-bold" href="#home">THE GAZETTE</a>
+        <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navEditorialMenu"
+          aria-controls="navEditorialMenu" aria-expanded="false" aria-label="Toggle Section Menu">
+          <i class="bi bi-list"></i> Sections
+        </button>
+
+        <div class="collapse navbar-collapse" id="navEditorialMenu">
+          <ul class="navbar-nav w-100 justify-content-between text-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home" title="Section I: Front Page"><i
+                  class="bi bi-house-door me-1"></i> Front Page</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about" title="Section II: Editorial Profile"><i
+                  class="bi bi-person-lines-fill me-1"></i> About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education" title="Section III: Academic Chronicles"><i
+                  class="bi bi-mortarboard me-1"></i> Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#experience" title="Section IV: Workplace Dispatch"><i
+                  class="bi bi-briefcase me-1"></i> Experience</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills" title="Section V: Classifieds & Tech Index"><i
+                  class="bi bi-tools me-1"></i> Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects" title="Section VI: Showcase Gazette"><i
+                  class="bi bi-collection me-1"></i> Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-submit-btn" href="#upload-project" title="Section VII: Submit Project to Press"><i
+                  class="bi bi-cloud-arrow-up-fill me-1"></i> Submit Project</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services" title="Section VIII: Commercial Dispatch"><i
+                  class="bi bi-gear-wide-connected me-1"></i> Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact" title="Section IX: Letters to Editor & Telegram"><i
+                  class="bi bi-envelope-paper me-1"></i> Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================================================
+         SECTION 1: HOME (FRONT PAGE & LEAD STORY)
+         ================================================== -->
+    <section id="home" class="newspaper-section pt-2">
+      <div class="row g-4">
+
+        <!-- Lead Article Main Column (Left / Center) -->
+        <div class="col-lg-8 hero-lead-story">
+          <span class="vintage-stamp mb-2">Dear Hiring Team</span>
+          <h2 class="lead-headline">
+            I am a Full-Stack Django Developer, Web Designer, Front-End Creator, and Coding Teacher
+          </h2>
+          <p class="lead-subheadline">
+            I specialize in developing web applications with Python and Django, creating engaging front-end designs, and
+            turning creative ideas into practical digital solutions.
+          </p>
+
+          <hr class="rule-thin">
+
+          <div class="row g-3">
+            <div class="col-md-7">
+              <p class="drop-cap drop-cap-red article-col-text">
+                I am a Full-Stack Django Developer, Web Designer, Front-End Creator, Coding Teacher, and Digital Skills
+                Trainer, combining strong technical foundations with a passion for clean design, intuitive user
+                experiences, and practical digital solutions.
+
+                My work spans Python, Django, HTML5, CSS3, JavaScript, responsive web design, REST APIs, databases, MS
+                Office, and modern web development practices. From building powerful backend systems and dynamic web
+                applications to crafting pixel-perfect interfaces, I focus on performance, scalability, security,
+                usability, and maintainable code.
+
+                I also help students and individuals develop practical digital skills through coding classes, web
+                development training, MS Office training, online application assistance, and real-world project
+                guidance. I believe the best way to learn technology is by building—turning ideas into projects that can
+                be understood, used, and proudly showcased.
+
+                Whether I am developing a web application, designing a digital experience, creating a student project,
+                teaching programming, helping with online applications, or introducing someone to essential computer
+                skills, I approach every task with patience, precision, creativity, and purpose.
+
+                I believe great technology is where engineering meets creativity—where every interaction feels
+                intentional, every component serves a purpose, and every line of code contributes to a better
+                experience.
+              </p>
+
+            </div>
+
+            <div class="col-md-5">
+              <!-- Lead Story Halftone Photo -->
+              <div class="newspaper-photo-frame">
+                <img src="img/my.jpg" alt="Lead Software Architect at work" class="newspaper-photo-img" loading="lazy">
+                <div class="photo-caption">
+                  <strong>Jebin Joseph J P</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="article-pullquote">
+            "You don’t need to know everything—you just need to keep learning."
+          </div>
+
+          <!-- Editorial Action Buttons -->
+          <div class="d-flex flex-wrap gap-3 my-4 align-items-center">
+            <a href="#projects" class="btn-newspaper-primary">
+              <i class="bi bi-newspaper"></i> Read Project
+            </a>
+            <a href="#contact" class="btn-newspaper-outline">
+              <i class="bi bi-send"></i> Text Me
+            </a>
+            <a href="#upload-project" class="btn-newspaper-outline">
+              <i class="bi bi-cloud-plus"></i> Submit Your Project Idea
+            </a>
+          </div>
+
+          <!-- Market & Portfolio Index Box -->
+          <div class="market-index-box">
+            <div class="market-index-title">
+              <span><i class="bi bi-graph-up-arrow me-1"></i>More Information</span>
+              <span class="text-muted font-monospace">Count</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6 col-sm-3 stat-item">
+                <div class="stat-num">5+</div>
+                <div class="stat-label">Projects Shipped</div>
+              </div>
+              <div class="col-6 col-sm-3 stat-item">
+                <div class="stat-num">50+</div>
+                <div class="stat-label">Student Studies</div>
+              </div>
+              <div class="col-6 col-sm-3 stat-item">
+                <div class="stat-num">100/100</div>
+                <div class="stat-label">Trust my Work</div>
+              </div>
+              <div class="col-6 col-sm-3 stat-item">
+                <div class="stat-num">∞</div>
+                <div class="stat-label">Code is my Love</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Side Column: Hot Off the Wire & Dispatches (Right) -->
+        <div class="col-lg-4 side-wire-column">
+
+          <!-- Wire Dispatch 1 -->
+          <div class="wire-dispatch-card">
+            <span class="text-danger font-monospace fw-bold small text-uppercase"><i class="bi bi-dot"></i> Full-Stack
+              Developer Toolkit</span>
+            <h3 class="wire-heading">
+              <a href="#skills">Essential Tools for the Modern Full-Stack Developer </a>
+            </h3>
+            <p class="small text-secondary mb-2">
+              A modern full-stack developer uses a focused set of tools across frontend, backend, cloud, and AI to
+              build, test, and deploy web applications efficiently.
+            </p>
+            <a href="#skills" class="font-monospace small text-dark fw-bold text-decoration-none">Review Classifieds
+              →</a>
+          </div>
+
+          <hr class="rule-dashed">
+
+          <!-- Wire Dispatch 2 -->
+          <div class="wire-dispatch-card">
+            <span class="text-danger font-monospace fw-bold small text-uppercase"><i class="bi bi-dot"></i> Continuous
+              Learning & Qualifications</span>
+            <h3 class="wire-heading">
+              <a href="#education">Academic & Technical Achievement Record</a>
+            </h3>
+            <p class="small text-secondary mb-2">
+              This section documents collegiate degrees, academic honors, specialized certifications, and ongoing
+              technical scholarship. It serves as a permanent archive of formal education, professional training, and
+              continuous skill development across electrical, plumbing, and software domains.
+            </p>
+            <a href="#education" class="font-monospace small text-dark fw-bold text-decoration-none">Inspect Diplomas
+              →</a>
+          </div>
+
+          <hr class="rule-dashed">
+
+          <!-- Wire Dispatch 3 -->
+          <div class="wire-dispatch-card">
+            <span class="text-danger font-monospace fw-bold small text-uppercase"><i class="bi bi-dot"></i>Services
+              Overview</span>
+            <h3 class="wire-heading">
+              <a href="#services">Editorial & Technical Offerings</a>
+            </h3>
+            <p class="small text-secondary mb-2">
+              Structured training programs in C/C++, Python, HTML/CSS, Bootstrap 5, and Django.
+
+              Custom study materials, question banks, and project-based learning paths for students and technicians.
+              System design guidance for web applications (frontend, backend, database, APIs).
+
+              Advice on technology selection, scalability, security, and deployment strategies.
+            </p>
+            <a href="#services" class="font-monospace small text-dark fw-bold text-decoration-none">View Service Rates
+              →</a>
+          </div>
+
+          <hr class="rule-dashed">
+
+          <!-- Quote of the Day Box -->
+          <div class="p-3 bg-light border border-dark">
+            <div class="font-monospace small fw-bold text-uppercase border-bottom border-dark pb-1 mb-2">
+              <i class="bi bi-quote"></i> Stay Motivated on Your Learning Journey
+            </div>
+            <p class="fst-italic small mb-1">
+              "Learning to code is a powerful form of education that builds problem-solving skills, creativity, and
+              career opportunities. For technicians and students balancing work and study, staying motivated is the key
+              to long-term success."
+            </p>
+            <div class="font-monospace small text-end text-muted">— Coding Lover</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 2: ABOUT (EDITORIAL PROFILE / BEHIND THE PRESS)
+         ================================================== -->
+    <section id="about" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Section II • Editorial Feature</span>
+        <h2 class="section-main-heading">Behind The Press: Profile of the Engineer</h2>
+        <p class="section-deck-subhead">
+          An in-depth journalistic inquiry into the philosophy, development methodology, and architectural principles
+          driving modern digital creations.
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-pen-fill section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <!-- Profile Portrait Frame -->
+          <div class="newspaper-photo-frame">
+            <img src="img/my.jpg" alt="Lead Developer Portrait" class="newspaper-photo-img" loading="lazy">
+            <div class="photo-caption">
+              <strong>Jebin Joseph J P</strong>
+            </div>
+          </div>
+
+          <!-- Quick Factsheet Box -->
+          <div class="p-3 bg-card-alt border border-dark mt-3">
+            <h4 class="font-monospace small fw-bold text-uppercase border-bottom border-dark pb-1 mb-2">
+              <i class="bi bi-card-checklist me-1"></i> Technical Dossier & Identity
+            </h4>
+            <ul class="list-unstyled font-monospace small mb-2">
+              <li class="mb-2"><strong>ROLE:</strong> Junior Full-Stack Developer & Coding Teacher</li>
+              <li class="mb-0"><strong>EXPERTISE:</strong> HTML5, CSS3, JS, React, Bootstrap 5, Python, Django, MySQL,
+                REST APIs, Git & GitHub</li>
+            </ul>
+            <div class="border-top border-dark pt-2 mt-2 d-flex align-items-center gap-2">
+              <span class="font-monospace small fw-bold text-uppercase me-1">Contact Me:</span>
+              <a href="https://github.com/JebinDevp" target="_blank" rel="noopener" class="btn-social-press"
+                title="Git & GitHub Profile" aria-label="Git and GitHub">
+                <i class="bi bi-github"></i>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-social-press"
+                title="LinkedIn Professional Network" aria-label="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="mailto:jebinjosephjp@gmail.com" class="btn-social-press" title="Gmail / Electronic Mail"
+                aria-label="Gmail">
+                <i class="bi bi-envelope-at-fill"></i>
+              </a>
+              <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="btn-social-press"
+                title="WhatsApp Direct Wire" aria-label="WhatsApp">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="about-interview-box">
+            <div class="press-pass-badge">
+              <div class="fw-bold">PRESS CREDENTIAL</div>
+              <div class="small">PASS NO. 884-DEV</div>
+              <div class="text-danger fw-bold">AUTHENTICATED</div>
+            </div>
+
+            <h3 class="font-serif fw-bold h4 mb-3 border-bottom pb-2">
+              About Me – Developer, Educator, and Builder
+            </h3>
+
+            <div class="interview-a">
+              I’m an electrical and plumbing technician turned full‑stack developer, driven by a relentless curiosity
+              about how digital systems communicate and control the physical world. My journey began with simple HTML
+              and JavaScript, which felt like discovering a magical printing press: an idea in my mind could be typeset
+              into code and instantly reach people across the globe.
+
+              Today, I work at the intersection of development, teaching, and application. I build responsive web
+              applications using HTML5, CSS3, JavaScript/TypeScript, React, Bootstrap 5, Tailwind, Django, Python,
+              Node.js, and MySQL, while keeping performance, accessibility, and clean architecture at the core.
+            </div>
+
+            <div class="interview-a">
+              I focus on simple, resilient, and maintainable systems: semantic HTML, lean JavaScript architectures, and
+              well-structured backend APIs. I believe aesthetics and engineering are two sides of the same
+              coin—beautiful interfaces must load instantly, and fast systems must feel intuitive. My goal is the “holy
+              grail”: instant response times with clear, compelling visual storytelling.
+            </div>
+
+            <div class="interview-a">
+              Alongside building applications, I create structured study materials, question banks, and project-based
+              learning paths in C/C++, Python, HTML/CSS, Bootstrap, and Django. I design content for students and
+              technicians who, like me, are transitioning from hands-on trades into software, emphasizing practical
+              examples, real projects, and step-by-step guidance.
+            </div>
+
+            <div class="interview-a">
+              My work is grounded in real-world use: from internal tools and dashboards to public-facing websites and
+              training platforms. I apply enterprise-grade principles—simplicity over unnecessary abstraction, robust
+              error handling, accessible layouts, and clean, documented, automated-tested code—so that future teammates
+              and learners can read, extend, and trust what I build.
+            </div>
+
+            <!-- Signature & Wax Seal -->
+            <div class="editorial-signature">
+              <div class="wax-seal-stamp">D</div>
+              <div>
+                <div class="fst-italic" style="font-family: 'Playfair Display', serif; font-size: 1.6rem;">Code a little
+                  every day, build something real every week, and let your projects prove your progress.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 3: EDUCATION (ACADEMIC ARCHIVES)
+         ================================================== -->
+    <section id="education" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Educational Journey</span>
+        <h2 class="section-main-heading">From Foundations to Higher Learning</h2>
+        <p class="section-deck-subhead">
+          A chronological journey through my school and college years, highlighting the experiences, milestones, and
+          knowledge that helped shape the person and professional I am today.
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-mortarboard-fill section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="chronicle-timeline">
+
+            <!-- Degree 1 -->
+            <div class="chronicle-item">
+              <div class="chronicle-marker"></div>
+              <div class="chronicle-card">
+                <span class="chronicle-date">YEAR OF 2018 - 2020</span>
+                <h3 class="chronicle-title">Diploma in Mechanical Engineering</h3>
+                <div class="chronicle-subtitle"><i class="bi bi-bank me-1"></i> Moderator Gnanadason Polytechnic College
+                </div>
+                <p class="chronicle-text">
+                  Focused on developing a strong foundation in mechanical engineering principles, engineering
+                  mathematics, material science, manufacturing processes, machine design, thermodynamics, fluid
+                  mechanics, and mechanical systems.
+                </p>
+                <div class="chronicle-tags">
+                  <span class="press-tag">Mechanical Design</span>
+                  <span class="press-tag">Engineering Drawing</span>
+                  <span class="press-tag">Manufacturing Processes</span>
+                  <span class="press-tag">Thermodynamics</span>
+                  <span class="press-tag">Fluid Mechanics</span>
+                  <span class="press-tag">Machine Tools</span>
+                  <span class="press-tag">Workshop Practice</span>
+                  <span class="press-tag">Material Science</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Degree 2 / Secondary Education -->
+            <div class="chronicle-item">
+              <div class="chronicle-marker"></div>
+              <div class="chronicle-card">
+                <span class="chronicle-date">YEAR OF 2017 - 2018</span>
+                <h3 class="chronicle-title">Higher Secondary Education (HSS)</h3>
+                <div class="chronicle-subtitle"><i class="bi bi-building me-1"></i> St. Joseph's Higher Secondary
+                  School, Mulagumoodu</div>
+                <p class="chronicle-text">
+                  Completed my higher secondary school education with a focus on core academic subjects, building a
+                  strong foundation in mathematics, science, languages, and general knowledge.
+
+                  The school years provided valuable academic knowledge along with opportunities to develop discipline,
+                  communication skills, teamwork, and a responsible approach to learning. Regular classroom activities,
+                  examinations, assignments, and extracurricular participation contributed to a well-rounded educational
+                  experience.
+                </p>
+                <div class="chronicle-tags">
+                  <span class="press-tag">Mathematics</span>
+                  <span class="press-tag">Physics</span>
+                  <span class="press-tag">Chemistry</span>
+                  <span class="press-tag">Biology</span>
+                  <span class="press-tag">English</span>
+                  <span class="press-tag">Tamil</span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Academic Certifications & Honors (Right) -->
+        <div class="col-lg-6">
+          <div class="p-4 bg-card border border-dark h-100">
+            <h3 class="font-serif fw-bold h5 mb-3 border-bottom border-dark pb-2">
+              <i class="bi bi-patch-check-fill text-danger me-1"></i> Professional Training
+            </h3>
+
+            <div class="row g-3">
+              <!-- Cert 1 -->
+              <div class="col-12">
+                <div class="p-3 bg-card-alt border border-secondary">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h4 class="h6 font-serif fw-bold mb-0">Django Full-Stack Development Intern</h4>
+                    <span class="badge bg-dark font-monospace">VERIFIED</span>
+                  </div>
+                  <p class="small text-secondary mb-1">Clovion Tower, Verkilambi Road, Azhagiyamandapam, Veyanoor A,
+                    Tamil Nadu – 629167</p>
+                  <div class="small font-monospace text-muted">YEAR OF 2024</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Archival Seal Note -->
+            <div class="mt-4 pt-3 border-top border-dashed text-center">
+              <span class="vintage-stamp vintage-stamp-approved">CAREER ARCHIVES • VERIFIED</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 4: EXPERIENCE (WORKPLACE DISPATCH)
+         ================================================== -->
+    <section id="experience" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Workplace Dispatch</span>
+        <h2 class="section-main-heading">Professional Experience</h2>
+        <p class="section-deck-subhead">
+          A curated record of my professional journey across software development, API engineering, application
+          development, and technical education. My experience includes designing and developing responsive web
+          applications, building and integrating backend APIs, working with databases, and creating practical software
+          solutions for real-world requirements.
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-briefcase-fill section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="chronicle-timeline">
+
+        <!-- Experience 1 -->
+        <div class="chronicle-item">
+          <div class="chronicle-marker"></div>
+          <div class="chronicle-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <span class="chronicle-date"><i class="bi bi-clock-history me-1"></i> 2026 – PRESENT • FULL-TIME
+              </span>
+              <span class="vintage-stamp vintage-stamp-featured">TEACHING & DEVELOPMENT</span>
+            </div>
+            <h3 class="chronicle-title">Junior Full-Stack Developer & Coding Teacher</h3>
+            <div class="chronicle-subtitle"><i class="bi bi-building me-1"></i> SR INDIAN COMPUTERS & TYPEWRITING
+              CENTRE,
+              Kurumpanai Turning, New Junction,
+              Karungal</div>
+            <p class="chronicle-text">
+              Developing practical web applications and teaching modern programming concepts through
+              project-based learning. I work across frontend and backend development, build RESTful APIs,
+              integrate databases, and create structured learning resources that help students and
+              aspiring developers understand concepts through real-world applications.
+            </p>
+
+            <ul class="small mb-3 text-secondary">
+              <li>Developed responsive web applications using HTML5, CSS3, JavaScript, TypeScript, React, Bootstrap, and
+                Tailwind CSS.</li>
+              <li>Built and integrated backend applications and REST APIs using Python, Django, Node.js, and MySQL.</li>
+              <li>Created practical teaching materials, coding exercises, question banks, and project-based learning
+                resources for programming students.</li>
+              <li>Designed real-world applications and demonstrations to connect programming concepts with practical use
+                cases.</li>
+              <li>Guided learners through step-by-step development, debugging, database integration, API usage, and
+                application deployment concepts.</li>
+              <li>Focused on clean code, reusable components, accessibility, responsive design, error handling, and
+                maintainable application architecture.</li>
+            </ul>
+
+            <div class="chronicle-tags">
+              <span class="press-tag">HTML5</span>
+              <span class="press-tag">CSS3</span>
+              <span class="press-tag">JavaScript</span>
+              <span class="press-tag">TypeScript</span>
+              <span class="press-tag">React</span>
+              <span class="press-tag">Python</span>
+              <span class="press-tag">Django</span>
+              <span class="press-tag">Node.js</span>
+              <span class="press-tag">REST APIs</span>
+              <span class="press-tag">MySQL</span>
+              <span class="press-tag">Technical Teaching</span>
+              <span class="press-tag">Project-Based Learning</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Experience 2 -->
+        <div class="chronicle-item">
+          <div class="chronicle-marker"></div>
+          <div class="chronicle-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <span class="chronicle-date"><i class="bi bi-clock-history me-1"></i>YEAR OF 2025</span>
+              <span class="vintage-stamp">Web Development</span>
+            </div>
+            <h3 class="chronicle-title">Django Full-Stack Development & Frontend Development</h3>
+            <div class="chronicle-subtitle"><i class="bi bi-building me-1"></i> Clovion Tower, Verkilambi Road,
+              Azhagiyamandapam, Veyanoor A,
+              Tamil Nadu – 629167</div>
+            <p class="chronicle-text">
+              Developing practical web applications and teaching modern programming concepts through
+              project-based learning. I work across frontend and backend development, build RESTful APIs,
+              integrate databases, and create structured learning resources that help students and
+              aspiring developers understand concepts through real-world applications.
+            </p>
+
+            <ul class="small mb-3 text-secondary">
+              <li>Developed responsive web applications using HTML5, CSS3, JavaScript, TypeScript, React, Bootstrap, and
+                Tailwind CSS.</li>
+              <li>Built and integrated backend applications and REST APIs using Python, Django, Node.js, and MySQL.</li>
+              <li>Created practical teaching materials, coding exercises, question banks, and project-based learning
+                resources for programming students.</li>
+              <li>Designed real-world applications and demonstrations to connect programming concepts with practical use
+                cases.</li>
+              <li>Guided learners through step-by-step development, debugging, database integration, API usage, and
+                application deployment concepts.</li>
+              <li>Focused on clean code, reusable components, accessibility, responsive design, error handling, and
+                maintainable application architecture.</li>
+            </ul>
+
+            <div class="chronicle-tags">
+              <span class="press-tag">HTML5</span>
+              <span class="press-tag">CSS3</span>
+              <span class="press-tag">JavaScript</span>
+              <span class="press-tag">TypeScript</span>
+              <span class="press-tag">React</span>
+              <span class="press-tag">Python</span>
+              <span class="press-tag">Django</span>
+              <span class="press-tag">Node.js</span>
+              <span class="press-tag">REST APIs</span>
+              <span class="press-tag">MySQL</span>
+              <span class="press-tag">Technical Teaching</span>
+              <span class="press-tag">Project-Based Learning</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 5: SKILLS (THE CLASSIFIEDS - AI & MODERN TECH MATRIX)
+         ================================================== -->
+    <section id="skills" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Technical Archives</span>
+        <h2 class="section-main-heading">Technical Proficiencies & Toolkit</h2>
+        <p class="section-deck-subhead">
+          My technical toolkit spans frontend and backend development, database management, API integration, responsive
+          interface design, application security, teaching tools, and practical development workflows. I focus on
+          selecting reliable technologies that solve real problems without introducing unnecessary complexity.
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-tools section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="classifieds-container">
+        <div class="classifieds-top-banner">
+          <div class="font-monospace small fw-bold text-uppercase letter-spacing-2">
+            ★ Frontend
+            HTML5 • CSS3 • JavaScript • TypeScript • React • Bootstrap 5 • Tailwind CSS
+
+            Backend
+            Python • Django • Node.js • REST APIs
+
+            Database
+            MySQL • Database Design • CRUD Operations
+
+            Development
+            Git • GitHub • API Integration • Authentication • CAPTCHA • Form Validation
+
+            Core Practices
+            Responsive Design • Accessibility • Clean Code • Error Handling • Testing • Debugging
+
+            Teaching & Learning
+            Technical Documentation • Study Materials • Question Banks • Project-Based Learning
+            ★
+          </div>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Classified Column 1: Frontend Crafts -->
+          <div class="col-lg-3 col-md-6">
+            <div class="classified-category-box">
+              <div class="classified-header">
+                <span><i class="bi bi-laptop me-1"></i> I. Frontend</span>
+                <span class="badge bg-dark font-monospace">7 TOOLS</span>
+              </div>
+
+              <div class="skills-icon-grid">
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-html5-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">HTML5</span>
+                    <span class="skill-badge-tag">Strong expertise</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-css3-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">CSS3</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-javascript-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-badge-tag">Growing skills</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-typescript-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">TypeScript</span>
+                    <span class="skill-badge-tag">Basic level</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-react-original colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">React</span>
+                    <span class="skill-badge-tag">Basic level</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-bootstrap-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Bootstrap 5</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-tailwindcss-original colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Tailwind CSS</span>
+                    <span class="skill-badge-tag">Basic level</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classified Column 2: Backend Architecture -->
+          <div class="col-lg-3 col-md-6">
+            <div class="classified-category-box">
+              <div class="classified-header">
+                <span><i class="bi bi-hdd-network me-1"></i> II. Backend & Core</span>
+                <span class="badge bg-dark font-monospace">8 TOOLS</span>
+              </div>
+
+              <div class="skills-icon-grid">
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-nodejs-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Node.js</span>
+                    <span class="skill-badge-tag">Basic level</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-python-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-django-plain"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Django</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-java-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Java</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-c-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">C</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-cplusplus-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">C++</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-mysql-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">MySQL</span>
+                    <span class="skill-badge-tag">Proficient</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="bi bi-code-square text-success" style="font-size: 1.8rem;"></i>
+                  </div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">REST APIs</span>
+                    <span class="skill-badge-tag">Growing skills</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classified Column 3: Cloud & Version Control -->
+          <div class="col-lg-3 col-md-6">
+            <div class="classified-category-box">
+              <div class="classified-header">
+                <span><i class="bi bi-cloud-arrow-up-fill me-1"></i> III. Cloud & Git</span>
+                <span class="badge bg-dark font-monospace">3 TOOLS</span>
+              </div>
+
+              <div class="skills-icon-grid">
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-git-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">Git</span>
+                    <span class="skill-badge-tag">Growing skills</span>
+                  </div>
+                </div>
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-github-original"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">GitHub</span>
+                    <span class="skill-badge-tag">Growing skills</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classified Column 4: AI Apparatus & Engineering Tools -->
+          <div class="col-lg-3 col-md-6">
+            <div class="classified-category-box">
+              <div class="classified-header">
+                <span><i class="bi bi-robot me-1"></i> IV. AI & Tools</span>
+                <span class="badge bg-dark font-monospace">8 TOOLS</span>
+              </div>
+
+              <div class="skills-icon-grid">
+
+                <div class="newspaper-skill-card">
+                  <div class="skill-icon-wrap"><i class="devicon-vscode-plain colored"></i></div>
+                  <div class="skill-info-block">
+                    <span class="skill-name">VS Code</span>
+                    <span class="skill-badge-tag">Editor Studio</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 6: PROJECTS (SHOWCASE GAZETTE)
+         ================================================== -->
+    <section id="projects" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Project Showcase</span>
+        <h2 class="section-main-heading">Archived Works & Digital Artifacts</h2>
+        <p class="section-deck-subhead">
+          Each project represents the complete development journey—from planning and interface design to frontend and
+          backend implementation, database integration, testing, deployment, and delivery.
+
+          My work includes developing custom applications, connecting APIs and databases, configuring applications for
+          server
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-collection-fill section-header-icon"></i>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls Bar -->
+      <div class="project-filter-bar">
+        <div class="project-filter-tabs" role="tablist" aria-label="Filter Stories by Category">
+          <button type="button" class="btn-filter-tab active" data-filter="all">All Stories</button>
+          <button type="button" class="btn-filter-tab" data-filter="fullstack">Full-Stack</button>
+          <button type="button" class="btn-filter-tab" data-filter="frontend">Frontend & UI</button>
+          <button type="button" class="btn-filter-tab" data-filter="webapp">Web Applications</button>
+          <button type="button" class="btn-filter-tab" data-filter="user-submitted">★ User Submitted</button>
+        </div>
+
+        <div class="project-search-box">
+          <i class="bi bi-search search-icon-pos"></i>
+          <input type="text" id="projectSearchInput" class="project-search-input"
+            placeholder="Search the archives by keyword, tech..." aria-label="Search Archives">
+        </div>
+      </div>
+
+      <!-- Dynamic Projects Grid -->
+      <div class="row" id="projectArchiveGrid">
+        <!-- Rendered dynamically by js/projects-manager.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="projectEmptyState" class="text-center py-5 d-none">
+        <i class="bi bi-journal-x display-4 text-muted"></i>
+        <h3 class="font-serif fw-bold mt-3">No Matching Dispatches Found in the Archives</h3>
+        <p class="text-muted">Adjust your search query or reset filters to review the full collection.</p>
+        <button type="button" id="btnResetFilter" class="btn-newspaper-primary mt-2">Reset Archive Filters</button>
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 7: UPLOAD MY PROJECT (PRESS SUBMISSION)
+         ================================================== -->
+    <section id="upload-project" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Section VII • Press Submissions</span>
+        <h2 class="section-main-heading">Submit Your Project to the Gazette</h2>
+        <p class="section-deck-subhead">
+          Have you engineered a remarkable piece of software? Submit your dispatch below to be published instantly in
+          the Showcase Gazette archives!
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-cloud-arrow-up-fill section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="upload-press-container">
+        <div class="row g-4">
+
+          <!-- Submission Form (Left) -->
+          <div class="col-lg-7">
+            <form id="submitProjectForm" novalidate>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                  <label for="projTitle" class="press-form-label"><i class="bi bi-fonts me-1"></i> Project Headline /
+                    Title *</label>
+                  <input type="text" class="press-form-control" id="projTitle"
+                    placeholder="e.g., OmniStream: Real-time Telemetry Engine" required>
+                </div>
+                <div class="col-md-4">
+                  <label for="projCategory" class="press-form-label"><i class="bi bi-tag me-1"></i> Section Category
+                    *</label>
+                  <select class="press-form-control" id="projCategory" required>
+                    <option value="webapp" selected>Web Application</option>
+                    <option value="fullstack">Full-Stack System</option>
+                    <option value="frontend">Frontend & UI/UX</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="projAuthor" class="press-form-label"><i class="bi bi-person me-1"></i> Author /
+                    Byline</label>
+                  <input type="text" class="press-form-control" id="projAuthor" placeholder="Your Name or Organization">
+                </div>
+                <div class="col-md-6">
+                  <label for="projTags" class="press-form-label"><i class="bi bi-tags me-1"></i> Tech Stack Tags (comma
+                    separated)</label>
+                  <input type="text" class="press-form-control" id="projTags"
+                    placeholder="React, Node.js, PostgreSQL, Docker">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="projDesc" class="press-form-label"><i class="bi bi-card-text me-1"></i> Brief Editorial
+                  Summary (Lead Paragraph) *</label>
+                <textarea class="press-form-control" id="projDesc" rows="2"
+                  placeholder="A concise summary of what the project does and the primary problem it solves..."
+                  required></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="projFullStory" class="press-form-label"><i class="bi bi-newspaper me-1"></i> Extended
+                  Feature Story / Technical Architecture</label>
+                <textarea class="press-form-control" id="projFullStory" rows="3"
+                  placeholder="Provide deeper architectural context, benchmarks, design decisions, and challenges overcome..."></textarea>
+              </div>
+
+              <!-- Media Attachment Area -->
+              <div class="mb-3">
+                <label class="press-form-label"><i class="bi bi-image me-1"></i> Project Blueprint or Screenshot</label>
+                <div class="image-dropzone-box" id="projImageDropzone">
+                  <input type="file" id="projFileInput" accept="image/*" class="d-none">
+                  <i class="bi bi-cloud-arrow-up display-6 text-muted mb-2 d-block"></i>
+                  <div class="fw-bold" id="dropzoneFileName">Drag and drop blueprint/screenshot here, or click to browse
+                    files</div>
+                  <div class="small text-muted mt-1">Supports PNG, JPG, WebP (Converted to local storage asset)</div>
+                </div>
+                <div class="mt-2">
+                  <input type="url" class="press-form-control form-control-sm" id="projImageUrl"
+                    placeholder="Or enter an external Image URL (https://...)">
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="projDemoUrl" class="press-form-label"><i class="bi bi-box-arrow-up-right me-1"></i> Live
+                    Demonstration URL</label>
+                  <input type="url" class="press-form-control" id="projDemoUrl"
+                    placeholder="https://your-project-demo.com">
+                </div>
+                <div class="col-md-6">
+                  <label for="projRepoUrl" class="press-form-label"><i class="bi bi-github me-1"></i> Source Code
+                    Repository</label>
+                  <input type="url" class="press-form-control" id="projRepoUrl"
+                    placeholder="https://github.com/user/project">
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-center">
+                <button type="submit" class="btn-newspaper-primary">
+                  <i class="bi bi-send-check"></i> Submit to Editorial Board
+                </button>
+                <button type="button" id="btnClearProjectForm" class="btn-newspaper-outline">
+                  <i class="bi bi-arrow-counterclockwise"></i> Clear Form
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Live Preview Card (Right) -->
+          <div class="col-lg-5">
+            <div class="preview-live-container">
+              <div class="font-monospace small fw-bold text-uppercase border-bottom border-dark pb-1 mb-3 text-center">
+                <i class="bi bi-eye me-1"></i> Real-Time Broadsheet Clipping Preview
+              </div>
+
+              <article class="newspaper-project-card">
+                <span class="user-submitted-badge"><i class="bi bi-person-fill"></i> User Submitted</span>
+
+                <div class="project-card-header">
+                  <span class="project-card-category" id="previewCardCategory">WEB APPLICATION • IN PRODUCTION</span>
+                  <h3 class="project-card-title" id="previewCardTitle">Title of Your Masterpiece Project</h3>
+                  <div class="article-byline mt-1 mb-0" style="font-size: 0.76rem;">
+                    <span id="previewCardAuthor">By Your Name / Byline</span>
+                  </div>
+                </div>
+
+                <div class="project-image-wrapper">
+                  <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+                    alt="Preview" class="project-card-img" id="previewCardImg">
+                </div>
+
+                <div class="project-card-body">
+                  <p class="project-card-desc" id="previewCardDesc">
+                    A brief editorial summary explaining the problem solved, tech architecture, and key performance
+                    accomplishments.
+                  </p>
+                  <div class="chronicle-tags mb-3" id="previewCardTags">
+                    <span class="press-tag">HTML5</span>
+                    <span class="press-tag">CSS3</span>
+                    <span class="press-tag">JavaScript</span>
+                    <span class="press-tag">Bootstrap</span>
+                  </div>
+                </div>
+
+                <div class="project-card-footer">
+                  <span class="font-monospace small text-muted">Preview Mode</span>
+                  <span class="btn-card-action demo-link"><i class="bi bi-box-arrow-up-right"></i> Live Wire</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 8: SERVICES (COMMERCIAL DISPATCH)
+         ================================================== -->
+    <section id="services" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Section VIII • Commercial Dispatch</span>
+        <h2 class="section-main-heading">Editorial & Technical Offerings</h2>
+        <p class="section-deck-subhead">
+          Professional development services, architectural consultations, bespoke design retainers, and performance
+          audits available for contract.
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-gear-wide-connected section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Service 1 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="service-rate-card">
+            <div class="service-icon-banner">
+              <i class="bi bi-code-square"></i>
+            </div>
+            <h3 class="service-rate-title">Full-Stack Application Engineering</h3>
+            <div class="service-rate-price">Bespoke / Milestone</div>
+            <p class="small text-secondary mb-3">
+              End-to-end development of scalable web applications from relational database design through reactive
+              frontend interfaces.
+            </p>
+            <ul class="service-feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Robust REST / GraphQL APIs</li>
+              <li><i class="bi bi-check-circle-fill"></i> Database Schema & Optimization</li>
+              <li><i class="bi bi-check-circle-fill"></i> Authentication & Security Rules</li>
+              <li><i class="bi bi-check-circle-fill"></i> Automated Test Suites</li>
+            </ul>
+            <a href="#contact" class="btn-newspaper-outline mt-auto w-100 justify-content-center">Order Dispatch</a>
+          </div>
+        </div>
+
+        <!-- Service 2 (Featured) -->
+        <div class="col-lg-3 col-md-6">
+          <div class="service-rate-card featured-rate">
+            <span class="vintage-stamp vintage-stamp-featured position-absolute"
+              style="top: 12px; right: 12px;">POPULAR</span>
+            <div class="service-icon-banner">
+              <i class="bi bi-palette-fill"></i>
+            </div>
+            <h3 class="service-rate-title">UI/UX & Interactive Design</h3>
+            <div class="service-rate-price">Retainer / Project</div>
+            <p class="small text-secondary mb-3">
+              Hand-crafted visual aesthetics, responsive cross-device layouts, micro-animations, and distinctive
+              modern-retro themes.
+            </p>
+            <ul class="service-feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Pixel-Perfect Responsive CSS</li>
+              <li><i class="bi bi-check-circle-fill"></i> Bootstrap 5 / Modern Web APIs</li>
+              <li><i class="bi bi-check-circle-fill"></i> Fluid Micro-Interactions</li>
+              <li><i class="bi bi-check-circle-fill"></i> WCAG AA Accessibility</li>
+            </ul>
+            <a href="#contact" class="btn-newspaper-primary mt-auto w-100 justify-content-center">Request Retainer</a>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="service-rate-card">
+            <div class="service-icon-banner">
+              <i class="bi bi-speedometer2"></i>
+            </div>
+            <h3 class="service-rate-title">Performance & Web Vitals Audit</h3>
+            <div class="service-rate-price">Diagnostic Audit</div>
+            <p class="small text-secondary mb-3">
+              Deep diagnostic inspection of slow page loads, Core Web Vitals (LCP, INP, CLS), memory leaks, and render
+              bottlenecks.
+            </p>
+            <ul class="service-feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Lighthouse 100/100 Strategy</li>
+              <li><i class="bi bi-check-circle-fill"></i> Asset Compression & Bundling</li>
+              <li><i class="bi bi-check-circle-fill"></i> Critical CSS & Lazy Loading</li>
+              <li><i class="bi bi-check-circle-fill"></i> Executive Forensic Report</li>
+            </ul>
+            <a href="#contact" class="btn-newspaper-outline mt-auto w-100 justify-content-center">Book Audit</a>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="service-rate-card">
+            <div class="service-icon-banner">
+              <i class="bi bi-cloud-check-fill"></i>
+            </div>
+            <h3 class="service-rate-title">Cloud Infrastructure & DevOps</h3>
+            <div class="service-rate-price">Architecture Advisory</div>
+            <p class="small text-secondary mb-3">
+              Modern containerization, automated CI/CD deployment pipelines, cloud migrations, and zero-downtime release
+              automation.
+            </p>
+            <ul class="service-feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Docker & Cloud Run Config</li>
+              <li><i class="bi bi-check-circle-fill"></i> GitHub Actions CI/CD</li>
+              <li><i class="bi bi-check-circle-fill"></i> Production Monitoring & Alerts</li>
+              <li><i class="bi bi-check-circle-fill"></i> Disaster Recovery Protocol</li>
+            </ul>
+            <a href="#contact" class="btn-newspaper-outline mt-auto w-100 justify-content-center">Consult Desk</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="rule-double">
+
+    <!-- ==================================================
+         SECTION 9: CONTACT (LETTERS TO THE EDITOR)
+         ================================================== -->
+    <section id="contact" class="newspaper-section">
+      <div class="section-editorial-header">
+        <span class="section-section-num">Section IX • Letters to the Editor</span>
+        <h2 class="section-main-heading">Telegraph & Postal Dispatch Station</h2>
+        <p class="section-deck-subhead">
+          Send an electronic telegram directly to the lead engineer's desk. Inquiries regarding contracts, full-time
+          roles, or editorial discussions will receive a prompt response.
+        </p>
+        <div class="section-header-rule">
+          <i class="bi bi-envelope-paper-heart-fill section-header-icon"></i>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Telegram Contact Form (Left) -->
+        <div class="col-lg-7">
+          <div class="telegram-station-box">
+            <div class="telegram-header-stamp">
+              <div>
+                <span class="font-monospace small fw-bold text-uppercase text-danger">TELEGRAPHIC WIRE
+                  TRANSMITTER</span>
+                <h3 class="font-serif fw-bold h5 mb-0">Dispatch a Direct Message</h3>
+              </div>
+              <span class="vintage-stamp">EXPRESS WIRE</span>
+            </div>
+
+            <form id="contactTelegramForm" novalidate>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="senderName" class="press-form-label"><i class="bi bi-person me-1"></i> Sender Full Name
+                    *</label>
+                  <input type="text" class="press-form-control" id="senderName" placeholder="e.g., Eleanor Roosevelt"
+                    required>
+                </div>
+                <div class="col-md-6">
+                  <label for="senderEmail" class="press-form-label"><i class="bi bi-envelope me-1"></i> Return Email
+                    Address *</label>
+                  <input type="email" class="press-form-control" id="senderEmail" placeholder="name@domain.com"
+                    required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                  <label for="telegramSubject" class="press-form-label"><i class="bi bi-chat-left-text me-1"></i>
+                    Dispatch Subject / Headline</label>
+                  <input type="text" class="press-form-control" id="telegramSubject"
+                    placeholder="Inquiry regarding software development contract...">
+                </div>
+                <div class="col-md-4">
+                  <label for="telegramPriority" class="press-form-label"><i class="bi bi-flag me-1"></i> Wire
+                    Priority</label>
+                  <select class="press-form-control" id="telegramPriority">
+                    <option value="Routine Dispatch" selected>Routine Dispatch</option>
+                    <option value="Urgent Contract Offer">⚡ Urgent Contract Offer</option>
+                    <option value="Technical Inquiry">Technical Inquiry</option>
+                    <option value="Press / Collaboration">Press / Collaboration</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="telegramMessage" class="press-form-label"><i class="bi bi-pencil-square me-1"></i> Telegram
+                  Message Body *</label>
+                <textarea class="press-form-control font-monospace" id="telegramMessage" rows="5"
+                  placeholder="TYPE YOUR TELEGRAPHIC MESSAGE HERE..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-newspaper-primary w-100 justify-content-center py-3">
+                <i class="bi bi-send-fill"></i> Transmit Telegraph Wire To Lead Engineer
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Contact Dossier & Social Channels (Right) -->
+        <div class="col-lg-5">
+          <div class="p-4 bg-card border border-dark h-100">
+            <h3 class="font-serif fw-bold h5 mb-3 border-bottom border-dark pb-2">
+              <i class="bi bi-geo-alt-fill text-danger me-1"></i> Bureau Headquarters & Coordinates
+            </h3>
+
+            <ul class="contact-info-list">
+              <li class="contact-info-item">
+                <div class="contact-icon-frame">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div>
+                  <div class="contact-detail-label">Direct Telephone Wire</div>
+                  <div class="contact-detail-val">
+                    <a href="tel:+919876543210">+91 98765 43210</a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon-frame">
+                  <i class="bi bi-envelope-at"></i>
+                </div>
+                <div>
+                  <div class="contact-detail-label">Electronic Post (Email)</div>
+                  <div class="contact-detail-val">
+                    <a href="mailto:jebinjosephjp@gmail.com">jebinjosephjp@gmail.com</a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon-frame">
+                  <i class="bi bi-pin-map"></i>
+                </div>
+                <div>
+                  <div class="contact-detail-label">Dispatch Location</div>
+                  <div class="contact-detail-val">Tamil Nadu, India • Available for Remote & Relocation</div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon-frame">
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+                <div>
+                  <div class="contact-detail-label">Current Availability</div>
+                  <div class="contact-detail-val">
+                    <span class="badge bg-success text-white font-monospace">OPEN FOR WORK</span>
+                    <span class="small text-secondary ms-1">(Full-time & Freelance)</span>
+                  </div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon-frame">
+                  <i class="bi bi-clock"></i>
+                </div>
+                <div>
+                  <div class="contact-detail-label">Response Time</div>
+                  <div class="contact-detail-val">Within 24 hours of telegraph reception</div>
+                </div>
+              </li>
+            </ul>
+
+            <hr class="rule-dashed">
+
+            <div class="font-monospace small fw-bold text-uppercase mb-2">
+              <i class="bi bi-share me-1"></i> Press Syndication & Social Networks
+            </div>
+
+            <div class="social-press-links">
+              <a href="https://github.com/JebinDevp" target="_blank" rel="noopener" class="btn-social-press"
+                title="GitHub Repository Archive">
+                <i class="bi bi-github"></i>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-social-press"
+                title="LinkedIn Professional Network">
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener" class="btn-social-press"
+                title="Twitter / X Dispatch">
+                <i class="bi bi-twitter-x"></i>
+              </a>
+              <a href="https://dev.to" target="_blank" rel="noopener" class="btn-social-press"
+                title="Dev.to Technical Column">
+                <i class="bi bi-code-slash"></i>
+              </a>
+              <a href="https://codepen.io" target="_blank" rel="noopener" class="btn-social-press"
+                title="CodePen UI Experiments">
+                <i class="bi bi-pen"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================
+         NEWSPAPER FOOTER & COLOPHON
+         ================================================== -->
+    <footer class="newspaper-footer">
+      <div class="colophon-title">The Daily Developer</div>
+      <p class="colophon-text">
+        Published continuously by the Lead Engineering Desk. Handcrafted with semantic HTML5, custom CSS3, JavaScript
+        (ES6+), and Bootstrap 5. Zero tracking cookies, pure artisanal code.
+      </p>
+
+      <div class="footer-nav-links">
+        <a href="#home">Front Page</a>
+        <span>•</span>
+        <a href="#about">About</a>
+        <span>•</span>
+        <a href="#education">Education</a>
+        <span>•</span>
+        <a href="#experience">Experience</a>
+        <span>•</span>
+        <a href="#skills">Skills</a>
+        <span>•</span>
+        <a href="#projects">Projects</a>
+        <span>•</span>
+        <a href="#upload-project">Submit Project</a>
+        <span>•</span>
+        <a href="#services">Services</a>
+        <span>•</span>
+        <a href="#contact">Letters</a>
+      </div>
+
+      <div class="font-monospace small text-muted">
+        © 2024–2026 THE DAILY DEVELOPER • ALL RIGHTS RESERVED • PRINTED ON DIGITAL BROADSHEET
+      </div>
+    </footer>
+
+  </div><!-- /.newspaper-wrapper -->
+
+  <!-- ==================================================
+       INTERACTIVE MODALS & FLOATING CONTROLS
+       ================================================== -->
+
+  <!-- Project Article Modal -->
+  <div class="modal fade newspaper-modal" id="newspaperProjectModal" tabindex="-1" aria-labelledby="projectModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="font-monospace small text-danger fw-bold" id="projectModalCategory">SHOWCASE GAZETTE
+              DISPATCH</span>
+            <h3 class="modal-title h4 mt-1 mb-0" id="projectModalTitle">Project Story Headline</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="article-byline mb-3" id="projectModalByline">
+            By Staff Journalist
+          </div>
+          <div class="newspaper-photo-frame mb-3">
+            <img src="" alt="Project Visual" class="newspaper-photo-img" id="projectModalImg">
+          </div>
+          <div id="projectModalStory" class="mb-4">
+            <!-- Injected story text -->
+          </div>
+          <div class="font-monospace small fw-bold mb-2 text-uppercase">Tech Stack Architecture:</div>
+          <div class="chronicle-tags mb-3" id="projectModalTags"></div>
+        </div>
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="button" class="btn-newspaper-outline" data-bs-dismiss="modal">Close Story</button>
+          <div class="d-flex gap-2">
+            <a href="#" target="_blank" rel="noopener" class="btn-newspaper-outline d-none" id="modalRepoBtn"><i
+                class="bi bi-github"></i> Repository</a>
+            <a href="#" target="_blank" rel="noopener" class="btn-newspaper-primary d-none" id="modalLiveBtn"><i
+                class="bi bi-box-arrow-up-right"></i> Launch Live Wire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telegram Receipt Modal -->
+  <div class="modal fade newspaper-modal" id="telegramReceiptModal" tabindex="-1" aria-labelledby="telegramReceiptTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="font-monospace small text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>
+              DISPATCH CONFIRMED</span>
+            <h3 class="modal-title h5 mt-1 mb-0" id="telegramReceiptTitle">Telegraph Transmission Receipt</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="p-3 bg-card-alt border border-dark font-monospace small">
+            <div class="d-flex justify-content-between border-bottom border-dark pb-2 mb-2">
+              <span>TRACKING ID:</span>
+              <strong id="receiptWireId" class="text-danger">WIRE-000000</strong>
+            </div>
+            <div class="mb-1"><strong>SENDER:</strong> <span id="receiptSender">Sender Name</span></div>
+            <div class="mb-1"><strong>RETURN WIRE:</strong> <span id="receiptEmail">email@example.com</span></div>
+            <div class="mb-1"><strong>SUBJECT:</strong> <span id="receiptSubject">Subject</span></div>
+            <div class="mb-1"><strong>PRIORITY:</strong> <span id="receiptPriority"
+                class="badge bg-danger">ROUTINE</span></div>
+            <div class="mb-2"><strong>TIMESTAMP:</strong> <span id="receiptTimestamp">Time</span></div>
+            <div class="border-top border-dark pt-2 mt-2">
+              <strong>TELEGRAM CONTENT:</strong>
+              <p class="mt-1 mb-0 fst-italic" id="receiptMessage">Message body</p>
+            </div>
+          </div>
+          <div class="text-center mt-3">
+            <span class="vintage-stamp vintage-stamp-approved">DISPATCHED TO INBOX BUREAU</span>
+          </div>
+        </div>
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="button" class="btn-press-control" id="btnCopyWireId"><i class="bi bi-clipboard"></i> Copy
+            Tracking Code</button>
+          <button type="button" class="btn-newspaper-primary" data-bs-dismiss="modal">Acknowledge Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" id="btnBackToTop" class="btn-back-to-top" title="Return to Front Page" aria-label="Back to Top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Global Toast Notification Container -->
+  <div id="newspaperToast" class="newspaper-toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Bootstrap 5 JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Project Manager & Core Application Scripts -->
+  <script src="js/projects-manager.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

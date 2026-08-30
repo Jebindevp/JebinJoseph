@@ -7,13 +7,61 @@
 // Default Showcase Projects Dataset
 const DEFAULT_PROJECTS = [
   {
+    id: 'proj-2',
+    title: 'Siva Prakasha Saba Trust',
+    category: 'frontend',
+    categoryLabel: 'Frontend',
+    author: 'Rajesh - Sunder - Jebin',
+    date: 'Jan 2025',
+    image: 'img/aa2.jpg',
+    description: 'Empowering Communities. Creating Opportunities. Building a Better Future. Siva Prakasha Sabthis Team Work Project Trust is a community-focused organization committed to creating positive social change through teamwork, compassion, education, and sustainable development.',
+    fullStory: 'We believe that meaningful change begins when people come together with a shared vision and a commitment to serve society. By bringing together volunteers, community members, well-wishers, professionals, and supporters, we aim to identify genuine community needs and develop practical initiatives that create a positive impact.Our work focuses on supporting individuals, families, children, young people, women, senior citizens, and vulnerable sections of society. Through various community initiatives, we strive to provide encouragement, awareness, resources, and opportunities to those who need them most.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery'],
+    demoUrl: 'https://saivaprakashasabha.in/index.html',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: false
+  },
+  {
+    id: 'proj-9',
+    title: 'Smart To-Do & Task Organiser',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack System',
+    author: 'Jebin',
+    date: 'Jan 2025',
+    image: 'img/aa9.jpg',
+    description: 'Smart To-Do & Task Organiser is a modern, responsive, and dynamic web-based task management platform designed to help users organize, manage, and track their daily tasks efficiently. The system provides individual user accounts with secure login functionality, allowing each user to maintain and manage their own personal tasks.',
+    fullStory: 'The main objective of the project is to create a simple and effective digital platform for managing personal tasks and daily activities. Instead of maintaining tasks through notebooks or scattered applications, users can create an account and manage their tasks from a centralized web-based system.Each user can register and log in to their personal account. After authentication, users are provided with their own task management dashboard where they can create, edit, update, complete, and delete tasks.Tasks can contain important information such as task title, description, priority, category, due date, reminder, and completion status. Users can organize their tasks based on different categories and priorities, making it easier to focus on important activities.The responsive interface ensures that users can access and manage their tasks comfortably from desktop computers, tablets, and mobile devices.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery', 'Python', 'Django', 'Sql', 'API', 'Json'],
+    demoUrl: '#',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: false
+  },
+  {
+    id: 'proj-4',
+    title: 'Wedding Event Management',
+    category: 'webapp',
+    categoryLabel: 'Frontend',
+    author: 'Jebin - Sherlin Sumi - Jenisha',
+    date: 'MAY 2025',
+    image: 'img/aa3.jpg',
+    description: 'Wedding Event Management System is a dynamic web-based application designed to simplify and organize the complete wedding planning and management process. The system helps clients, event managers, vendors, and team members coordinate wedding activities efficiently from a single platform.',
+    fullStory: 'The project focuses on making wedding planning more organized, interactive, and convenient by managing services such as venues, decorations, catering, photography, entertainment, invitations, guest details, budgets, and event schedules.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery'],
+    demoUrl: 'https://jebindevp.github.io/wedding/',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: false
+  },
+  {
     id: 'proj-1',
     title: 'Online Course E-Commerce Platform',
     category: 'fullstack',
     categoryLabel: 'Full-Stack System',
     author: 'Jebin Joseph - Shenika - Jobin',
     date: 'June - 2025',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    image: 'img/aa1.jpg',
     description: 'A full-featured e-learning and e-commerce platform developed as a team project using Django and Python, designed to provide a complete digital learning experience for instructors and students. The application enables instructors to create and manage online courses, organize lessons and learning materials, while students can browse courses, register, enroll, purchase courses, and track their learning progress through an intuitive interface.',
     fullStory: 'As part of the development team, I contributed to frontend and backend development, API integration, database operations, application functionality, testing, and debugging. The project follows a modular and maintainable architecture with responsive frontend interfaces, validated forms, secure authentication workflows, structured APIs, and reliable database-driven functionality.',
     tags: ['HTML5',
@@ -33,85 +81,105 @@ const DEFAULT_PROJECTS = [
     featured: true
   },
   {
-    id: 'proj-2',
-    title: 'ChronoType: Vintage Mechanical Typography Studio',
+    id: 'proj-7',
+    title: 'Bible Story Educational',
     category: 'frontend',
-    categoryLabel: 'Frontend & UI/UX',
-    author: 'UI/UX Special Correspondent',
-    date: 'AUGUST 2025',
-    image: 'https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?auto=format&fit=crop&w=800&q=80',
-    description: 'A browser-based retro typesetting studio simulating linotype and letterpress mechanical movements with CSS 3D transforms and Web Audio tactile synthesis.',
-    fullStory: 'ChronoType is a tribute to historic print journalism and hot-metal typesetting. Built with vanilla JavaScript and CSS Grid, it allows designers to lay out vintage broadsheets, adjust leadings and letter-spacings with real-time paper grain rendering, and export to high-resolution SVG or print-ready PDF.',
-    tags: ['JavaScript', 'Canvas API', 'Web Audio', 'CSS 3D', 'Bootstrap 5'],
-    demoUrl: 'https://example.com/demo/chronotype',
-    repoUrl: 'https://github.com/example/chronotype-studio',
+    categoryLabel: 'Frontend',
+    author: 'Jebin',
+    date: 'Aug 2025',
+    image: 'img/aa7.jpg',
+    description: 'In the beginning, God created the heavens and the earth. The earth was without form and darkness covered the deep. God spoke, and light appeared. He separated the light from the darkness and called them day and night.God then created the sky, the land, the seas, plants, trees, the sun, moon, and stars. He filled the waters with living creatures and the sky with birds. He created animals to live upon the earth.',
+    fullStory: 'Bible Stories is a modern, responsive, and dynamic web-based platform designed to present inspiring and meaningful stories from the Bible in a simple and engaging format. The website allows users to explore different Bible stories, read detailed story content, understand important Bible references, and learn valuable moral and spiritual lessons from each story.The website contains stories from both the Old Testament and New Testament. Each story is presented with a meaningful title, Bible reference, detailed story content, and an important lesson or message. Users can explore well-known stories such as Creation, Noah and the Ark, Abraham, Joseph, Moses, David and Goliath, Daniel in the Lions. Den, Jonah and the Great Fish, the Good Samaritan, the Prodigal Son, the Birth of Jesus, the Crucifixion and Resurrection of Jesus, and many other important Bible stories.The website is designed with a visually appealing interface using Bible-themed imagery and story illustrations to make the content more engaging. Each story can be represented with a relevant image that helps users understand the theme before reading the complete story.The responsive design ensures that the website provides a smooth reading experience across desktop computers, tablets, and mobile devices. The layout, images, cards, navigation, and content automatically adapt to different screen sizes.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery'],
+    demoUrl: 'https://jebindevp.github.io/Bible-Story.in/',
+    repoUrl: 'https://github.com/example/pixel-gazette',
     isUserSubmitted: false,
     featured: false
   },
-  {
-    id: 'proj-3',
-    title: 'OmniSynthesize: Generative Multimodal AI Console',
-    category: 'webapp',
-    categoryLabel: 'Web Application',
-    author: 'AI Engineering Bureau',
-    date: 'DECEMBER 2025',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-    description: 'Interactive AI workplace assistant capable of streaming tokenized code generations, diagram visual parsing, and voice-prompted data pipeline synthesis.',
-    fullStory: 'OmniSynthesize integrates large language model APIs with client-side WebAssembly execution sandboxes. Users can inspect token probabilities, edit AST trees in real-time, and run generated Python scripts directly in an isolated browser environment.',
-    tags: ['Next.js', 'TypeScript', 'Gemini API', 'Tailwind', 'WebAssembly'],
-    demoUrl: 'https://example.com/demo/omnisynthesize',
-    repoUrl: 'https://github.com/example/omnisynthesize-ai',
-    isUserSubmitted: false,
-    featured: true
-  },
-  {
-    id: 'proj-4',
-    title: 'NexusCommerce: Headless eCommerce Architecture',
-    category: 'fullstack',
-    categoryLabel: 'Full-Stack System',
-    author: 'Commerce Desk',
-    date: 'MAY 2025',
-    image: 'https://images.unsplash.com/photo-1556742049-0a67e5572293?auto=format&fit=crop&w=800&q=80',
-    description: 'Ultra-fast headless commerce platform featuring sub-second page transitions, dynamic inventory reservation locks, and seamless Stripe/PayPal gateway integration.',
-    fullStory: 'Developed for high-volume retail during flash sales, NexusCommerce incorporates optimistic client updates, Redis distributed caching, and automated receipt generation. Scored a perfect 100/100 on Google Lighthouse Core Web Vitals.',
-    tags: ['React', 'Express', 'MongoDB', 'Stripe API', 'GraphQL', 'Vite'],
-    demoUrl: 'https://example.com/demo/nexus-commerce',
-    repoUrl: 'https://github.com/example/nexus-commerce',
-    isUserSubmitted: false,
-    featured: false
-  },
+  
   {
     id: 'proj-5',
-    title: 'VigilantEye: Cyber Threat Intelligence Matrix',
+    title: 'UbaaldGym Dynamic Website',
     category: 'webapp',
-    categoryLabel: 'Security & Web App',
-    author: 'Security Bureau',
-    date: 'FEBRUARY 2025',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-    description: 'Real-time network security visualizer monitoring IP packet anomalies, DNS spoofing vectors, and firewall intrusion logs on a 3D interactive globe.',
-    fullStory: 'VigilantEye captures high-velocity network packet logs and plots geolocation threat vectors on a WebGL globe. Security analysts can filter by attack classification (DDoS, Brute Force, SQLi) and automatically generate PDF forensic dispatches.',
-    tags: ['Three.js', 'D3.js', 'Python API', 'WebSockets', 'Bootstrap 5'],
-    demoUrl: 'https://example.com/demo/vigilant-eye',
-    repoUrl: 'https://github.com/example/vigilant-eye',
+    categoryLabel: 'Frontend',
+    author: 'Jebin',
+    date: 'Nov 2025',
+    image: 'img/aa5.jpg',
+    description: 'UbaaldGym Fitness Portal is a modern, dynamic, and responsive fitness management website designed to provide gym members, fitness enthusiasts, trainers, and administrators with a complete digital platform for managing fitness-related activities. The website combines gym information, membership services, workout programs, trainer details, fitness schedules, online enquiries, membership registration, and dynamic content management within a single platform.',
+    fullStory: 'The main objective of the UbaaldGym Fitness Portal is to provide users with an attractive and convenient online fitness experience while helping the gym manage its services and members efficiently. Visitors can explore the gym, learn about available programs, view trainers, check membership plans, explore workout activities, and submit membership or enquiry forms through the website.The portal is designed with a modern fitness-focused interface featuring responsive layouts, attractive animations, interactive cards, smooth scrolling, animated statistics, hover effects, image galleries, and dynamic sections. The website can be accessed smoothly from desktop computers, laptops, tablets, and mobile devices. ',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery'],
+    demoUrl: 'https://jebindevp.github.io/UbaaldGym/',
+    repoUrl: '#',
     isUserSubmitted: false,
     featured: false
   },
   {
     id: 'proj-6',
-    title: 'PixelGazette: Editorial Markdown CMS & Press Publisher',
+    title: 'RJA Electrical Solutions Electrical Service Booking',
     category: 'frontend',
-    categoryLabel: 'Frontend & Publishing',
-    author: 'Editorial Desk',
-    date: 'JANUARY 2025',
-    image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80',
-    description: 'A distraction-free editorial content management system tailored for journalistic long-form essays, with live broadsheet layout rendering and automated typography hyphenation.',
-    fullStory: 'PixelGazette empowers modern writers with vintage typography aesthetics. Includes customizable editorial templates, automatic footnote numbering, cross-referencing, and one-click GitHub Pages static site deployment.',
-    tags: ['JavaScript', 'Markdown Parser', 'CSS Paged Media', 'Localforage'],
-    demoUrl: 'https://example.com/demo/pixel-gazette',
+    categoryLabel: 'Frontend',
+    author: 'Jebin',
+    date: 'Dec 2025',
+    image: 'img/aa6.jpg',
+    description: 'RJA Electrical Solutions is a modern, responsive, and dynamic web-based electrical service booking website designed to connect customers with professional electrical services through a simple and convenient online platform. The website provides customers with information about available electrical services and allows them to submit service requests, select preferred services, provide their contact and location details, and request an appointment or quotation online.',
+    fullStory: 'The main objective of the project is to create a professional digital presence for RJA Electrical Solutions while making the service booking process easier for customers. Instead of depending entirely on phone calls or manual enquiries, customers can visit the website, explore available electrical services, select the service they require, choose a preferred date and time, enter their details, and submit a booking request directly through the website.The website is developed as a single dynamic website, combining business information, service details, booking functionality, enquiry forms, contact information, and responsive interactive sections within one platform.Each booking can contain important information such as customer name, contact details, selected service, preferred date, preferred time, service location, customer message, booking date, and booking status.Customers can provide information about the type of work, property details, preferred service date, contact information, and additional requirements. If required, the form can also support image uploads so customers can share photographs of electrical panels, wiring, equipment, or other areas requiring attention.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery'],
+    demoUrl: 'https://jebindevp.github.io/RJA.in/',
     repoUrl: 'https://github.com/example/pixel-gazette',
     isUserSubmitted: false,
     featured: false
+  },
+  
+  {
+    id: 'proj-8',
+    title: 'Student Attendance & Tasks',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack System',
+    author: 'Jebin',
+    date: 'March 2026',
+    image: 'img/aa8.jpg',
+    description: 'Student Attendance & Tasks is a modern, responsive, and dynamic web-based management system designed to help educational institutions manage student attendance and daily academic tasks efficiently. The system provides a centralized platform for maintaining student records, tracking attendance, managing assigned tasks, and monitoring academic activities.',
+    fullStory: 'The main objective of the project is to simplify the process of managing student attendance and academic tasks through a single digital platform. Instead of depending on manual attendance registers and separate task records, teachers and administrators can maintain student information, record attendance, assign tasks, and monitor student activities in an organized manner.The system allows teachers to view student details and record daily attendance such as present, absent, late, or leave. Attendance information can be maintained based on students, classes, subjects, and dates, making it easier to review attendance history and identify regular attendance patterns.The dashboard provides an overview of important information such as total students, today attendance, absent students, pending tasks, completed tasks, and upcoming deadlines. This helps teachers quickly understand the current academic activities without checking individual records.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery', 'Python', 'Django', 'Sql', 'API', 'Json'],
+    demoUrl: '#',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: false
+  },
+  {
+    id: 'proj-3',
+    title: 'SR Indian Computers Portal E-Commerce & Student Management Portal ',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack System',
+    author: 'Jebin',
+    date: 'Aug 2026',
+    image: 'img/aa4.jpg',
+    description: 'SR Indian Computers Portal is a dynamic and responsive web-based E-Commerce and Student Management Portal developed to provide a complete digital platform for students, educational institutions, staff members, and administrators. The main purpose of the system is to bring academic services, student management, educational resources, online applications, and e-commerce functionality together within a single, modern, and user-friendly platform.The portal is designed to simplify the daily activities of students and educational institutions by reducing manual processes and providing digital access to important services. ',
+    fullStory: 'The Student Portal provides access to the Dashboard, Profile, Books, Orders, Quizzes, Attendance, Tasks, Applications, Payments, and Notifications. This gives students a complete digital environment for managing their academic and portal activities.The Admin Portal provides access to the Dashboard, Students, Staff, Books, Orders, Payments, Applications, Quizzes, Attendance, Tasks, Assignments, Notifications, and Reports. Through this portal, administrators can manage and monitor the complete system.The portal provides students with convenient access to their academic and personal information from a single dashboard.Students can create and manage their personal profiles, access their academic information, purchase books through the online store, participate in online quizzes, monitor their attendance, view and submit tasks or assignments, make payments, and submit online applications. At the same time, administrators and staff members can manage students, staff, books, payments, applications, quizzes, attendance, tasks, and other important activities through a centralized administrative dashboard. It allows them to purchase educational books, attend quizzes, monitor attendance, manage tasks, submit applications, and view payments without depending entirely on manual processes.For educational institutions, the system provides centralized management of students, staff, books, applications, payments, quizzes, attendance, and academic activities. The dynamic administration system makes it easier to maintain accurate records and update information in real time.The SR Indian Computers Portal combines e-commerce and educational management into one complete platform. Its major capabilities include a modern responsive interface, personalized student dashboard, administrative dashboard, online book store, online quizzes, attendance management, task and assignment management, student and staff management, online applications, payment management, dynamic content management, search and filtering, responsive animations, mobile-friendly pages, and role-based access.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery', 'Python', 'Django', 'Sql', 'API', 'Json'],
+    demoUrl: 'https://www.srindiancomputers.in/',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: true
+  },
+  
+  {
+    id: 'proj-10',
+    title: 'Government Exam Quiz & Typing Test',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack System',
+    author: 'Jebin',
+    date: 'Aug 2026',
+    image: 'img/aa10.jpg',
+    description: 'Government Exam Quiz & Typing Test is a modern, responsive, and dynamic web-based examination platform designed to help users prepare for government competitive exams through online quizzes, timed tests, marks calculation, and typing speed practice.',
+    fullStory: 'The main objective of the project is to create a single online platform where users can register, log in, maintain their profile, attend government exam-based quizzes, and practice typing skills in a structured and interactive environment.Users can create an account through the signup page and log in using their personal credentials. After login, users can access their profile and view their exam activities and performance.The quiz section provides multiple-choice questions based on different government examination subjects. Users can attend an exam within a specified time limit, select their answers, and move between questions during the examination.A countdown timer is displayed while the exam is in progress. When the allotted time ends, the examination is automatically submitted. The system evaluates the answers and displays the users total marks, number of correct answers, incorrect answers, and overall performance.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery', 'Python', 'Django', 'Sql', 'API', 'Json'],
+    demoUrl: '#',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: false
   }
+
 ];
 
 class ProjectManager {
@@ -372,6 +440,19 @@ class ProjectManager {
       });
     }
 
+    // Copy tracking details button for Project Submission Modal
+    const copyProjWireBtn = document.getElementById('btnCopyProjWireDetails');
+    if (copyProjWireBtn) {
+      copyProjWireBtn.addEventListener('click', () => {
+        if (this.lastSubmissionDetails) {
+          navigator.clipboard.writeText(this.lastSubmissionDetails).then(() => {
+            window.showToast && window.showToast('📋 Full submission details copied to clipboard!');
+            window.appSound && window.appSound.playKey();
+          });
+        }
+      });
+    }
+
     // Form Submission for Upload My Project
     const uploadForm = document.getElementById('submitProjectForm');
     if (uploadForm) {
@@ -387,6 +468,8 @@ class ProjectManager {
       clearFormBtn.addEventListener('click', () => {
         uploadForm.reset();
         this.currentUploadImage = null;
+        const fileNameEl = document.getElementById('dropzoneFileName');
+        if (fileNameEl) fileNameEl.textContent = 'Drag and drop blueprint/screenshot here, or click to browse files';
         this.updateLivePreview();
         window.appSound && window.appSound.playKey();
       });
@@ -454,24 +537,41 @@ class ProjectManager {
   }
 
   setupLivePreview() {
-    const inputs = ['projTitle', 'projCategory', 'projAuthor', 'projDesc', 'projFullStory', 'projTags', 'projDemoUrl', 'projRepoUrl'];
+    const inputs = [
+      'projTitle', 'projCategory', 'projAuthor', 'projMobile', 'projEmail', 
+      'projAddress', 'projPincode', 'projDesc', 'projFullStory', 'projTags', 
+      'projDemoUrl', 'projRepoUrl', 'projImageUrl'
+    ];
     inputs.forEach(id => {
       const el = document.getElementById(id);
       if (el) {
-        el.addEventListener('input', () => this.updateLivePreview());
+        ['input', 'change', 'keyup', 'paste'].forEach(evt => {
+          el.addEventListener(evt, () => this.updateLivePreview());
+        });
       }
     });
     this.updateLivePreview();
   }
 
   updateLivePreview() {
-    const title = document.getElementById('projTitle')?.value || 'Title of Your Masterpiece Project';
-    const category = document.getElementById('projCategory')?.value || 'webapp';
-    const categoryName = document.getElementById('projCategory')?.selectedOptions[0]?.text || 'Web Application';
-    const author = document.getElementById('projAuthor')?.value || 'Your Name / Byline';
-    const desc = document.getElementById('projDesc')?.value || 'A brief editorial summary explaining the problem solved, tech architecture, and key performance accomplishments.';
-    const rawTags = document.getElementById('projTags')?.value || 'HTML5, CSS3, JavaScript, Bootstrap';
+    const titleVal = document.getElementById('projTitle')?.value.trim();
+    const title = titleVal || 'Title of Your Masterpiece Project';
+
+    const categorySelect = document.getElementById('projCategory');
+    const categoryName = categorySelect?.selectedOptions[0]?.text || 'Static Website';
+
+    const authorVal = document.getElementById('projAuthor')?.value.trim();
+    const author = authorVal || 'Your Name / Byline';
+
+    const descVal = document.getElementById('projDesc')?.value.trim();
+    const desc = descVal || 'A brief editorial summary explaining the problem solved, tech architecture, and key performance accomplishments.';
+
+    const rawTags = document.getElementById('projTags')?.value.trim() || 'HTML5, CSS3, JavaScript, Bootstrap 5, Python, Django, TypeScript, React, REST API, SQL';
     const tags = rawTags.split(',').map(t => t.trim()).filter(t => t.length > 0);
+
+    const imageUrl = document.getElementById('projImageUrl')?.value.trim();
+    const demoUrl = document.getElementById('projDemoUrl')?.value.trim();
+    const repoUrl = document.getElementById('projRepoUrl')?.value.trim();
 
     const prevTitle = document.getElementById('previewCardTitle');
     const prevCat = document.getElementById('previewCardCategory');
@@ -479,44 +579,113 @@ class ProjectManager {
     const prevDesc = document.getElementById('previewCardDesc');
     const prevTags = document.getElementById('previewCardTags');
     const prevImg = document.getElementById('previewCardImg');
+    const prevDemoBtn = document.getElementById('previewCardDemoBtn');
+    const prevRepoBtn = document.getElementById('previewCardRepoBtn');
 
     if (prevTitle) prevTitle.textContent = title;
     if (prevCat) prevCat.textContent = `${categoryName.toUpperCase()} • IN PRODUCTION`;
     if (prevAuthor) prevAuthor.textContent = `By ${author}`;
     if (prevDesc) prevDesc.textContent = desc;
-    if (prevTags) prevTags.innerHTML = tags.map(t => `<span class="press-tag">${t}</span>`).join(' ');
+    if (prevTags) {
+      prevTags.innerHTML = tags.map(t => `<span class="press-tag">${this.escapeHTML(t)}</span>`).join(' ');
+    }
     if (prevImg) {
-      prevImg.src = this.currentUploadImage || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80';
+      prevImg.src = this.currentUploadImage || imageUrl || 'img/aa11.jpg';
+    }
+    if (prevDemoBtn) {
+      if (demoUrl) {
+        prevDemoBtn.classList.remove('d-none');
+        prevDemoBtn.href = demoUrl;
+      } else {
+        prevDemoBtn.classList.add('d-none');
+        prevDemoBtn.removeAttribute('href');
+      }
+    }
+    if (prevRepoBtn) {
+      if (repoUrl) {
+        prevRepoBtn.classList.remove('d-none');
+        prevRepoBtn.href = repoUrl;
+      } else {
+        prevRepoBtn.classList.add('d-none');
+        prevRepoBtn.removeAttribute('href');
+      }
     }
   }
 
   handleProjectFormSubmit() {
+    const author = document.getElementById('projAuthor')?.value.trim();
+    const mobile = document.getElementById('projMobile')?.value.trim();
+    const email = document.getElementById('projEmail')?.value.trim();
+    const address = document.getElementById('projAddress')?.value.trim();
+    const pincode = document.getElementById('projPincode')?.value.trim();
     const title = document.getElementById('projTitle')?.value.trim();
-    const category = document.getElementById('projCategory')?.value;
+    const category = document.getElementById('projCategory')?.value || 'webapp';
     const categoryLabel = document.getElementById('projCategory')?.selectedOptions[0]?.text || 'Web Application';
-    const author = document.getElementById('projAuthor')?.value.trim() || 'Guest Contributor';
+    const rawTags = document.getElementById('projTags')?.value.trim();
     const desc = document.getElementById('projDesc')?.value.trim();
     const fullStory = document.getElementById('projFullStory')?.value.trim() || desc;
-    const rawTags = document.getElementById('projTags')?.value.trim() || 'Web, App';
     const demoUrl = document.getElementById('projDemoUrl')?.value.trim();
     const repoUrl = document.getElementById('projRepoUrl')?.value.trim();
+    const imageUrl = document.getElementById('projImageUrl')?.value.trim();
 
-    if (!title || !desc) {
-      alert('Please fill in both the Project Title and Description.');
+    // Validation
+    if (!author || !mobile || !email || !address || !pincode || !title || !desc || !rawTags) {
+      alert('Please fill in all required fields: Name, Mobile No, Gmail, Address, Pincode, Title, Languages Used, and Summary.');
       return;
     }
 
     const tags = rawTags.split(',').map(t => t.trim()).filter(t => t.length > 0);
     const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
+    const timestampStr = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+    const wireId = 'GAZETTE-SUB-' + Math.floor(100000 + Math.random() * 900000);
+    const targetWhatsAppNumber = '919487851243';
 
+    // Build structured WhatsApp message
+    const waMessage = 
+`📰 *NEW PROJECT SUBMISSION - SHOWCASE GAZETTE*
+━━━━━━━━━━━━━━━━━━━━
+👤 *CONTRIBUTOR / SUBMITTER DETAILS:*
+• *Name:* ${author}
+• *Mobile No:* ${mobile}
+• *Gmail / Email:* ${email}
+• *Address:* ${address}
+• *Pincode:* ${pincode}
+
+📁 *PROJECT INFORMATION:*
+• *Project Title:* ${title}
+• *Section Category:* ${categoryLabel}
+• *Languages / Tech Stack:* ${tags.join(', ')}
+
+📝 *BRIEF EDITORIAL SUMMARY:*
+${desc}
+
+${fullStory && fullStory !== desc ? `🏛️ *TECHNICAL ARCHITECTURE / STORY:*\n${fullStory}\n\n` : ''}🔗 *PROJECT LINKS & BLUEPRINT:*
+• *Live Demo URL:* ${demoUrl || 'N/A'}
+• *Source Code Repo:* ${repoUrl || 'N/A'}
+• *Blueprint / Image:* ${this.currentUploadImage ? (this.currentUploadImage.startsWith('data:') ? '[Attached Local Image Asset]' : this.currentUploadImage) : (imageUrl || 'N/A')}
+
+📅 *Dispatched:* ${timestampStr}
+🔖 *Dispatch Ref:* ${wireId}
+━━━━━━━━━━━━━━━━━━━━`;
+
+    this.lastSubmissionDetails = waMessage;
+
+    // Build WhatsApp URL
+    const waUrl = `https://api.whatsapp.com/send?phone=${targetWhatsAppNumber}&text=${encodeURIComponent(waMessage)}`;
+
+    // Create local project record for Gazette showcase
     const newProject = {
       id: 'custom-' + Date.now(),
       title,
       category,
       categoryLabel,
       author,
+      mobile,
+      email,
+      address,
+      pincode,
       date: dateStr,
-      image: this.currentUploadImage || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+      image: this.currentUploadImage || imageUrl || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
       description: desc,
       fullStory,
       tags,
@@ -526,26 +695,64 @@ class ProjectManager {
       featured: true
     };
 
-    const saved = this.saveCustomProject(newProject);
-    if (saved) {
-      window.appSound && window.appSound.playBell();
-      window.showToast && window.showToast(`📰 Extra! "${title}" published to the Showcase Gazette!`);
+    // Save project locally
+    this.saveCustomProject(newProject);
 
-      // Reset form
-      document.getElementById('submitProjectForm')?.reset();
-      this.currentUploadImage = null;
-      const fileNameEl = document.getElementById('dropzoneFileName');
-      if (fileNameEl) fileNameEl.textContent = 'Drag and drop blueprint/screenshot here, or click to browse files';
-      this.updateLivePreview();
+    // Populate Receipt Modal
+    const rWireId = document.getElementById('receiptProjWireId');
+    const rAuthor = document.getElementById('receiptProjAuthor');
+    const rMobile = document.getElementById('receiptProjMobile');
+    const rEmail = document.getElementById('receiptProjEmail');
+    const rPincode = document.getElementById('receiptProjPincode');
+    const rAddress = document.getElementById('receiptProjAddress');
+    const rTitle = document.getElementById('receiptProjTitle');
+    const rCategory = document.getElementById('receiptProjCategory');
+    const rTags = document.getElementById('receiptProjTags');
+    const rDemo = document.getElementById('receiptProjDemo');
+    const rRepo = document.getElementById('receiptProjRepo');
+    const rDesc = document.getElementById('receiptProjDesc');
+    const rTimestamp = document.getElementById('receiptProjTimestamp');
+    const rWaBtn = document.getElementById('btnDirectWhatsAppChat');
 
-      // Scroll smoothly to the project section
-      const targetSec = document.getElementById('projects');
-      if (targetSec) {
-        targetSec.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      alert('Failed to publish project to storage. Please check browser permissions.');
+    if (rWireId) rWireId.textContent = wireId;
+    if (rAuthor) rAuthor.textContent = author;
+    if (rMobile) rMobile.textContent = mobile;
+    if (rEmail) rEmail.textContent = email;
+    if (rPincode) rPincode.textContent = pincode;
+    if (rAddress) rAddress.textContent = address;
+    if (rTitle) rTitle.textContent = title;
+    if (rCategory) rCategory.textContent = categoryLabel;
+    if (rTags) rTags.textContent = tags.join(', ');
+    if (rDemo) rDemo.textContent = demoUrl || 'None';
+    if (rRepo) rRepo.textContent = repoUrl || 'None';
+    if (rDesc) rDesc.textContent = desc;
+    if (rTimestamp) rTimestamp.textContent = timestampStr;
+    if (rWaBtn) rWaBtn.href = waUrl;
+
+    // Trigger WhatsApp Window
+    try {
+      window.open(waUrl, '_blank');
+    } catch (err) {
+      console.warn('Popup blocked by browser:', err);
     }
+
+    // Play sounds & display confirmation
+    window.appSound && window.appSound.playBell();
+    window.showToast && window.showToast(`📰 Dispatched to WhatsApp (+91 9487851243) & Gazette Archives! Ref: ${wireId}`);
+
+    // Show Confirmation Receipt Modal
+    const modalEl = document.getElementById('projectSubmissionReceiptModal');
+    if (modalEl && window.bootstrap) {
+      const bsModal = new bootstrap.Modal(modalEl);
+      bsModal.show();
+    }
+
+    // Reset form
+    document.getElementById('submitProjectForm')?.reset();
+    this.currentUploadImage = null;
+    const fileNameEl = document.getElementById('dropzoneFileName');
+    if (fileNameEl) fileNameEl.textContent = 'Drag and drop blueprint/screenshot here, or click to browse files';
+    this.updateLivePreview();
   }
 
   escapeHTML(str) {

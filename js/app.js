@@ -579,47 +579,120 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------
+  // 9.1 Service Card Order Buttons Pre-fill & Scroll
+  // --------------------------------------------------
+  const serviceOrderBtns = document.querySelectorAll('.btn-order-service');
+  serviceOrderBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const serviceName = btn.getAttribute('data-service');
+      const selectEl = document.getElementById('senderWebsiteType');
+      const subjectEl = document.getElementById('telegramSubject');
+      if (selectEl && serviceName) {
+        // Find matching option
+        for (let i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value.toLowerCase().includes(serviceName.toLowerCase()) || 
+              serviceName.toLowerCase().includes(selectEl.options[i].value.toLowerCase())) {
+            selectEl.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      if (subjectEl && serviceName) {
+        subjectEl.value = `Inquiry regarding ${serviceName}`;
+      }
+      window.appSound && window.appSound.playKey();
+    });
+  });
+
+  // --------------------------------------------------
   // 10. Contact Telegram Dispatch Form & Modal Receipt
   // --------------------------------------------------
+  let lastTelegramWireText = '';
   const contactForm = document.getElementById('contactTelegramForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const name = document.getElementById('senderName')?.value.trim();
+      const mobile = document.getElementById('senderMobile')?.value.trim();
       const email = document.getElementById('senderEmail')?.value.trim();
+      const address = document.getElementById('senderAddress')?.value.trim();
+      const websiteType = document.getElementById('senderWebsiteType')?.value || 'Website Development';
       const subject = document.getElementById('telegramSubject')?.value.trim();
-      const priority = document.getElementById('telegramPriority')?.value || 'ROUTINE DISPATCH';
+      const priority = document.getElementById('telegramPriority')?.value || 'Routine Dispatch';
       const message = document.getElementById('telegramMessage')?.value.trim();
 
-      if (!name || !email || !message) {
-        alert('Please complete all required telegraphic fields.');
+      if (!name || !mobile || !email || !address || !message) {
+        alert('Please complete all required fields: Name, Mobile No, Email, Address, and Telegram Message.');
         return;
       }
 
       // Generate random dispatch wire ID
       const wireId = 'WIRE-' + Math.floor(100000 + Math.random() * 900000);
-      const timestamp = new Date().toUTCString();
+      const timestampStr = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+      const targetWhatsAppNumber = '919487851243';
+
+      // Build WhatsApp message formatted to user specifications
+      const waMessage = 
+`👋 *HI! I LIKE YOUR PORTFOLIO - NEW TELEGRAPH DISPATCH*
+━━━━━━━━━━━━━━━━━━━━
+👤 *SENDER IDENTITY & LOCATION:*
+• *Name:* ${name}
+• *Mobile / WhatsApp:* ${mobile}
+• *Email:* ${email}
+• *From (Address / Location):* ${address}
+
+🌐 *WEBSITE REQUIREMENT & METHOD:*
+• *Website Service / Type:* ${websiteType}
+• *Subject:* ${subject || 'Website Creation & Development Inquiry'}
+• *Priority:* ${priority.toUpperCase()}
+
+✉️ *TELEGRAPH MESSAGE:*
+${message}
+
+⏰ *Dispatched at:* ${timestampStr}
+🔖 *Wire Ref:* ${wireId}
+━━━━━━━━━━━━━━━━━━━━`;
+
+      lastTelegramWireText = waMessage;
+
+      // WhatsApp direct URL
+      const waUrl = `https://api.whatsapp.com/send?phone=${targetWhatsAppNumber}&text=${encodeURIComponent(waMessage)}`;
 
       // Populate telegram receipt modal
       const receiptWireId = document.getElementById('receiptWireId');
       const receiptSender = document.getElementById('receiptSender');
+      const receiptMobile = document.getElementById('receiptMobile');
       const receiptEmail = document.getElementById('receiptEmail');
+      const receiptAddress = document.getElementById('receiptAddress');
+      const receiptWebsiteType = document.getElementById('receiptWebsiteType');
       const receiptSubject = document.getElementById('receiptSubject');
       const receiptPriority = document.getElementById('receiptPriority');
       const receiptMessage = document.getElementById('receiptMessage');
       const receiptTime = document.getElementById('receiptTimestamp');
+      const receiptWaBtn = document.getElementById('btnDirectTelegramWhatsApp');
 
       if (receiptWireId) receiptWireId.textContent = wireId;
       if (receiptSender) receiptSender.textContent = name;
+      if (receiptMobile) receiptMobile.textContent = mobile;
       if (receiptEmail) receiptEmail.textContent = email;
-      if (receiptSubject) receiptSubject.textContent = subject || 'EDITORIAL INQUIRY';
+      if (receiptAddress) receiptAddress.textContent = address;
+      if (receiptWebsiteType) receiptWebsiteType.textContent = websiteType;
+      if (receiptSubject) receiptSubject.textContent = subject || 'WEBSITE CREATION INQUIRY';
       if (receiptPriority) receiptPriority.textContent = priority.toUpperCase();
       if (receiptMessage) receiptMessage.textContent = message;
-      if (receiptTime) receiptTime.textContent = timestamp;
+      if (receiptTime) receiptTime.textContent = timestampStr;
+      if (receiptWaBtn) receiptWaBtn.href = waUrl;
+
+      // Try opening WhatsApp in new tab
+      try {
+        window.open(waUrl, '_blank');
+      } catch (err) {
+        console.warn('Popup blocked by browser:', err);
+      }
 
       // Play bell & show modal
-      window.appSound.playBell();
+      window.appSound && window.appSound.playBell();
 
       const modalEl = document.getElementById('telegramReceiptModal');
       if (modalEl && window.bootstrap) {
@@ -627,20 +700,20 @@ document.addEventListener('DOMContentLoaded', () => {
         bsModal.show();
       }
 
-      window.showToast(`⚡ Telegram dispatched! Tracking ID: ${wireId}`);
+      window.showToast && window.showToast(`⚡ Telegram dispatched to WhatsApp (+91 9487851243)! Ref: ${wireId}`);
       contactForm.reset();
     });
   }
 
-  // Copy tracking ID button
+  // Copy tracking ID and message button
   const copyWireBtn = document.getElementById('btnCopyWireId');
   if (copyWireBtn) {
     copyWireBtn.addEventListener('click', () => {
-      const wireIdText = document.getElementById('receiptWireId')?.textContent;
-      if (wireIdText) {
-        navigator.clipboard.writeText(wireIdText).then(() => {
-          window.showToast('📋 Dispatch Tracking ID copied to clipboard!');
-          window.appSound.playKey();
+      const textToCopy = lastTelegramWireText || document.getElementById('receiptWireId')?.textContent;
+      if (textToCopy) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          window.showToast && window.showToast('📋 Telegraph wire details copied to clipboard!');
+          window.appSound && window.appSound.playKey();
         });
       }
     });
@@ -650,8 +723,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const printTelegramBtn = document.getElementById('btnPrintTelegramReceipt');
   if (printTelegramBtn) {
     printTelegramBtn.addEventListener('click', () => {
-      window.appSound.playBell();
+      window.appSound && window.appSound.playBell();
       window.print();
     });
   }
+
+  // --------------------------------------------------
+  // 11. Resume View & Print / PDF Download Actions
+  // --------------------------------------------------
+  const printResumeBtn = document.getElementById('btnPrintResumeAction');
+  if (printResumeBtn) {
+    printResumeBtn.addEventListener('click', () => {
+      window.appSound && window.appSound.playBell();
+      window.print();
+    });
+  }
+
+  const triggerDownloadResumeBtns = document.querySelectorAll('.btn-trigger-download-resume');
+  triggerDownloadResumeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.appSound && window.appSound.playPaper();
+      const resumeModalEl = document.getElementById('resumeModal');
+      if (resumeModalEl && window.bootstrap) {
+        const bsModal = bootstrap.Modal.getInstance(resumeModalEl) || new bootstrap.Modal(resumeModalEl);
+        bsModal.show();
+        window.showToast && window.showToast('📄 Opening Official Broadsheet Resume & CV...');
+      }
+    });
+  });
 });

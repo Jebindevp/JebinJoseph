@@ -243,12 +243,12 @@
 
           <!-- Editorial Action Buttons (Resume & Dispatch) -->
           <div class="d-flex flex-wrap gap-3 my-4 align-items-center">
-            <a href="#resumeModal" class="btn-newspaper-primary" data-bs-toggle="modal" data-bs-target="#resumeModal"
+            <a href="#resumeModal" class="btn-newspaper-primary btn-open-resume-modal" data-bs-toggle="modal" data-bs-target="#resumeModal"
               title="View / Inspect Official Resume (CV)">
               <i class="bi bi-eye-fill"></i> View Resume
             </a>
-            <a href="#resumeModal" class="btn-newspaper-outline btn-trigger-download-resume" data-bs-toggle="modal"
-              data-bs-target="#resumeModal" title="Download Official Resume (PDF / Print)">
+            <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-newspaper-outline"
+              title="Download Official Resume (PDF)">
               <i class="bi bi-file-earmark-arrow-down-fill"></i> Download Resume
             </a>
             <a href="#projects" class="btn-newspaper-outline" title="Inspect Archived Projects">
@@ -427,8 +427,8 @@
                 title="View / Inspect Resume (CV)" aria-label="View Resume">
                 <i class="bi bi-file-earmark-person-fill"></i>
               </a>
-              <a href="#resumeModal" class="btn-social-press btn-trigger-download-resume" data-bs-toggle="modal"
-                data-bs-target="#resumeModal" title="Download Official Resume (PDF/Print)" aria-label="Download Resume">
+              <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-social-press"
+                title="Download Official Resume (PDF)" aria-label="Download Resume">
                 <i class="bi bi-file-earmark-arrow-down-fill"></i>
               </a>
               <a href="https://www.google.com/maps/search/?api=1&query=Nagercoil+Kanyakumari+Tamil+Nadu" target="_blank"
@@ -1706,9 +1706,9 @@
                     data-bs-toggle="modal" data-bs-target="#resumeModal">
                     <i class="bi bi-eye-fill"></i> View Resume
                   </a>
-                  <a href="#resumeModal"
-                    class="btn-newspaper-outline flex-grow-1 justify-content-center btn-trigger-download-resume"
-                    data-bs-toggle="modal" data-bs-target="#resumeModal">
+                  <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf"
+                    class="btn-newspaper-outline flex-grow-1 justify-content-center"
+                    title="Download Official Resume (PDF)">
                     <i class="bi bi-download"></i> Download Resume
                   </a>
                 </div>
@@ -1754,8 +1754,8 @@
                   <i class="bi bi-file-earmark-person-fill"></i>
                 </a>
                 <!-- Resume Download -->
-                <a href="#resumeModal" class="btn-social-press btn-trigger-download-resume" data-bs-toggle="modal"
-                  data-bs-target="#resumeModal" title="Download Resume (Print / PDF)" aria-label="Download Resume">
+                <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-social-press"
+                  title="Download Resume (PDF)" aria-label="Download Resume">
                   <i class="bi bi-file-earmark-arrow-down-fill"></i>
                 </a>
                 <!-- Address Landmark -->
@@ -1983,138 +1983,216 @@
        ================================================== -->
       <div class="modal fade newspaper-modal" id="resumeModal" tabindex="-1" aria-labelledby="resumeModalTitle"
         aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
           <div class="modal-content">
-            <div class="modal-header">
-              <div>
-                <span class="font-monospace small text-danger fw-bold"><i
-                    class="bi bi-file-earmark-person-fill me-1"></i> OFFICIAL PRESS CREDENTIALS</span>
-                <h3 class="modal-title h4 mt-1 mb-0" id="resumeModalTitle">Curriculum Vitae & Technical Dossier</h3>
+            <div class="modal-header d-flex flex-column align-items-stretch pb-0">
+              <div class="d-flex justify-content-between align-items-start w-100">
+                <div>
+                  <span class="font-monospace small text-danger fw-bold"><i
+                      class="bi bi-file-earmark-person-fill me-1"></i> OFFICIAL PRESS CREDENTIALS</span>
+                  <h3 class="modal-title h4 mt-1 mb-0" id="resumeModalTitle">Curriculum Vitae & Technical Dossier</h3>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              
+              <!-- Tab Navigation: Poster View & Text Dossier View -->
+              <ul class="nav nav-tabs resume-nav-tabs mt-3" id="resumeTabList" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="resume-poster-tab" data-bs-toggle="tab" data-bs-target="#resumePosterPane"
+                    type="button" role="tab" aria-controls="resumePosterPane" aria-selected="true">
+                    <i class="bi bi-file-earmark-image-fill text-danger me-1"></i> Official Poster & Resume
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="resume-text-tab" data-bs-toggle="tab" data-bs-target="#resumeTextPane"
+                    type="button" role="tab" aria-controls="resumeTextPane" aria-selected="false">
+                    <i class="bi bi-newspaper me-1"></i> Broadsheet Text Dossier
+                  </button>
+                </li>
+              </ul>
             </div>
-            <div class="modal-body p-4" id="resumePrintArea">
-              <div class="resume-document-box">
 
-                <!-- Resume Header -->
-                <div class="resume-header-bar d-flex justify-content-between align-items-start flex-wrap gap-2">
-                  <div>
-                    <h2 class="font-serif fw-bold h3 mb-1 text-dark">JEBIN JOSEPH</h2>
-                    <div class="font-monospace fw-bold text-danger">Junior Full-Stack Developer & Coding Teacher</div>
-                    <div class="small text-secondary mt-1">
-                      <i class="bi bi-geo-alt-fill text-danger me-1"></i> Nagercoil, Kanyakumari District, Tamil Nadu -
-                      629001<br>
-                      <i class="bi bi-pin-map-fill text-danger me-1"></i> <strong>Landmark:</strong> Near Nagercoil
-                      Junction / Main Highway
+            <div class="modal-body p-3 p-md-4">
+              <div class="tab-content" id="resumeTabContent">
+                
+                <!-- Tab Pane 1: High-Resolution Poster & Resume Viewer -->
+                <div class="tab-pane fade show active" id="resumePosterPane" role="tabpanel" aria-labelledby="resume-poster-tab">
+                  <!-- Quick Viewer Toolbar -->
+                  <div class="pdf-viewer-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 p-2 border">
+                    <div class="small font-monospace text-secondary">
+                      <i class="bi bi-filetype-pdf text-danger me-1"></i> <strong class="text-dark">POSTER.pdf</strong> (Official Broadsheet Resume)
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                      <button type="button" class="btn-press-control btn-sm" id="btnZoomInResume" title="Zoom In">
+                        <i class="bi bi-zoom-in"></i> Zoom In
+                      </button>
+                      <button type="button" class="btn-press-control btn-sm" id="btnZoomOutResume" title="Zoom Out">
+                        <i class="bi bi-zoom-out"></i> Zoom Out
+                      </button>
+                      <button type="button" class="btn-press-control btn-sm" id="btnZoomResetResume" title="Reset Size">
+                        <i class="bi bi-arrows-angle-contract"></i> Fit
+                      </button>
+                      <a href="img/POSTER.pdf" target="_blank" rel="noopener" class="btn-press-control btn-sm"
+                        title="Open Original PDF in New Tab">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Open PDF
+                      </a>
+                      <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-press-control btn-sm"
+                        title="Download Original PDF Document">
+                        <i class="bi bi-file-earmark-arrow-down-fill me-1"></i> Download PDF
+                      </a>
                     </div>
                   </div>
-                  <div class="text-end font-monospace small">
-                    <div><i class="bi bi-telephone-fill text-danger me-1"></i> <a href="tel:+919487851243"
-                        class="text-dark fw-bold">+91 94878 51243</a></div>
-                    <div><i class="bi bi-whatsapp text-success me-1"></i> <a href="https://wa.me/919487851243"
-                        target="_blank" rel="noopener" class="text-success fw-bold">+91 94878 51243</a></div>
-                    <div><i class="bi bi-envelope-at-fill text-danger me-1"></i> <a href="mailto:kmt4543@gmail.com"
-                        class="text-dark">kmt4543@gmail.com</a></div>
-                    <div><i class="bi bi-github me-1"></i> <a href="https://github.com/JebinDevp" target="_blank"
-                        rel="noopener" class="text-dark">github.com/JebinDevp</a></div>
+
+                  <!-- Poster Image Display Frame -->
+                  <div class="resume-poster-viewer" id="resumePosterContainer">
+                    <img src="img/POSTER_page_1.jpg" alt="Jebin Joseph - Official Resume Poster" id="resumePosterImg"
+                      class="resume-poster-image img-fluid">
+                  </div>
+
+                  <div class="mt-2 d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small font-monospace">
+                    <span><i class="bi bi-info-circle text-primary me-1"></i> Click image or use zoom buttons to inspect credentials.</span>
+                    <span><a href="img/POSTER.pdf" target="_blank" class="text-danger fw-bold text-decoration-underline">Direct PDF Link <i class="bi bi-arrow-up-right-square ms-1"></i></a></span>
                   </div>
                 </div>
 
-                <!-- Professional Summary -->
-                <div class="resume-section-title">1. Professional Summary</div>
-                <p class="font-serif text-secondary small mb-3">
-                  Passionate and versatile Junior Full-Stack Developer & Programming Educator with hands-on expertise
-                  building responsive, high-performance web applications and backend database architectures. Proven
-                  record of developing interactive platforms, modern UI/UX workflows, and mentoring students in coding
-                  fundamentals, project execution, and practical problem-solving.
-                </p>
+                <!-- Tab Pane 2: Formatted Broadsheet Text Dossier -->
+                <div class="tab-pane fade" id="resumeTextPane" role="tabpanel" aria-labelledby="resume-text-tab">
+                  <div class="resume-document-box" id="resumePrintArea">
 
-                <!-- Technical Skills -->
-                <div class="resume-section-title">2. Technical Competencies</div>
-                <div class="row g-2 font-monospace small mb-3">
-                  <div class="col-md-6">
-                    <strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), React, Bootstrap 5, Responsive Design,
-                    CSS Grid & Flexbox.
-                  </div>
-                  <div class="col-md-6">
-                    <strong>Backend & APIs:</strong> Python, Django, Node.js, RESTful APIs, JSON Endpoints, CRUD
-                    Operations.
-                  </div>
-                  <div class="col-md-6">
-                    <strong>Databases & Storage:</strong> MySQL, PostgreSQL, SQLite, Database Schema Design, Query
-                    Optimization.
-                  </div>
-                  <div class="col-md-6">
-                    <strong>Tools & Multimedia:</strong> Git, GitHub, VS Code, Photo & Video Editing, Technical
-                    Documentation, UI Prototyping.
-                  </div>
-                </div>
+                    <!-- Resume Header -->
+                    <div class="resume-header-bar d-flex justify-content-between align-items-start flex-wrap gap-2">
+                      <div>
+                        <h2 class="font-serif fw-bold h3 mb-1 text-dark">JEBIN JOSEPH</h2>
+                        <div class="font-monospace fw-bold text-danger">Junior Full-Stack Developer & Coding Teacher</div>
+                        <div class="small text-secondary mt-1">
+                          <i class="bi bi-geo-alt-fill text-danger me-1"></i> Nagercoil, Kanyakumari District, Tamil Nadu -
+                          629001<br>
+                          <i class="bi bi-pin-map-fill text-danger me-1"></i> <strong>Landmark:</strong> Near Nagercoil
+                          Junction / Main Highway
+                        </div>
+                      </div>
+                      <div class="text-end font-monospace small">
+                        <div><i class="bi bi-telephone-fill text-danger me-1"></i> <a href="tel:+919487851243"
+                            class="text-dark fw-bold">+91 94878 51243</a></div>
+                        <div><i class="bi bi-whatsapp text-success me-1"></i> <a href="https://wa.me/919487851243"
+                            target="_blank" rel="noopener" class="text-success fw-bold">+91 94878 51243</a></div>
+                        <div><i class="bi bi-envelope-at-fill text-danger me-1"></i> <a href="mailto:kmt4543@gmail.com"
+                            class="text-dark">kmt4543@gmail.com</a></div>
+                        <div><i class="bi bi-github me-1"></i> <a href="https://github.com/JebinDevp" target="_blank"
+                            rel="noopener" class="text-dark">github.com/JebinDevp</a></div>
+                      </div>
+                    </div>
 
-                <!-- Experience & Mentorship -->
-                <div class="resume-section-title">3. Experience & Mentorship</div>
-                <div class="mb-3">
-                  <div class="d-flex justify-content-between align-items-baseline">
-                    <strong class="font-serif">Junior Full-Stack Web Developer & Coding Instructor</strong>
-                    <span class="font-monospace small text-muted">2023 - Present</span>
-                  </div>
-                  <p class="small text-secondary mb-1">
-                    • Architected and deployed 10+ web applications, school/college academic projects, dynamic shop
-                    portals, and bespoke client portfolios.<br>
-                    • Conducted practical coding classes in HTML, CSS, JavaScript, and Python, assisting students with
-                    hands-on projects, viva prep, and debugging.<br>
-                    • Implemented robust database solutions, REST APIs, responsive retro/modern newspaper themes, and
-                    automated WhatsApp notification wires.
-                  </p>
-                </div>
+                    <!-- Professional Summary -->
+                    <div class="resume-section-title">1. Professional Summary</div>
+                    <p class="font-serif text-secondary small mb-3">
+                      Passionate and versatile Junior Full-Stack Developer & Programming Educator with hands-on expertise
+                      building responsive, high-performance web applications and backend database architectures. Proven
+                      record of developing interactive platforms, modern UI/UX workflows, and mentoring students in coding
+                      fundamentals, project execution, and practical problem-solving.
+                    </p>
 
-                <!-- Key Projects & Deployments -->
-                <div class="resume-section-title">4. Key Engineered Projects</div>
-                <div class="small text-secondary mb-3">
-                  <div class="mb-2">
-                    <strong>• Showcase Broadsheet Gazette:</strong> Vintage-newspaper themed interactive portfolio
-                    engine with dynamic press submission wire, real-time clipping preview, audio feedback, and WhatsApp
-                    dispatches.
-                  </div>
-                  <div class="mb-2">
-                    <strong>• Wedding Chronicle & Ceremony Portal:</strong> Real-time RSVP dispatch system and
-                    celebratory interactive guest interface.
-                  </div>
-                  <div class="mb-2">
-                    <strong>• Fitness Gym & Sports Web App:</strong> High-performance booking, workout catalog, and
-                    dynamic member registration platform.
-                  </div>
-                  <div>
-                    <strong>• Bible Story Interactive Archive:</strong> Rich multimedia educational reading portal with
-                    chapters, audio synthesis, and responsive broadsheet layouts.
-                  </div>
-                </div>
+                    <!-- Technical Skills -->
+                    <div class="resume-section-title">2. Technical Competencies</div>
+                    <div class="row g-2 font-monospace small mb-3">
+                      <div class="col-md-6">
+                        <strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), React, Bootstrap 5, Responsive Design,
+                        CSS Grid & Flexbox.
+                      </div>
+                      <div class="col-md-6">
+                        <strong>Backend & APIs:</strong> Python, Django, Node.js, RESTful APIs, JSON Endpoints, CRUD
+                        Operations.
+                      </div>
+                      <div class="col-md-6">
+                        <strong>Databases & Storage:</strong> MySQL, PostgreSQL, SQLite, Database Schema Design, Query
+                        Optimization.
+                      </div>
+                      <div class="col-md-6">
+                        <strong>Tools & Multimedia:</strong> Git, GitHub, VS Code, Photo & Video Editing, Technical
+                        Documentation, UI Prototyping.
+                      </div>
+                    </div>
 
-                <!-- Education Credentials -->
-                <div class="resume-section-title">5. Education & Credentials</div>
-                <div class="small">
-                  <div class="d-flex justify-content-between align-items-baseline mb-1">
-                    <strong>Bachelor's Degree in Computer Science / Application Engineering</strong>
-                    <span class="font-monospace text-muted">Tamil Nadu, India</span>
-                  </div>
-                  <div class="text-secondary">Comprehensive curriculum focused on Data Structures, Web Technologies,
-                    Database Systems, Software Engineering, and Python Programming.</div>
-                </div>
+                    <!-- Experience & Mentorship -->
+                    <div class="resume-section-title">3. Experience & Mentorship</div>
+                    <div class="mb-3">
+                      <div class="d-flex justify-content-between align-items-baseline">
+                        <strong class="font-serif">Junior Full-Stack Web Developer & Coding Instructor</strong>
+                        <span class="font-monospace small text-muted">2023 - Present</span>
+                      </div>
+                      <p class="small text-secondary mb-1">
+                        • Architected and deployed 10+ web applications, school/college academic projects, dynamic shop
+                        portals, and bespoke client portfolios.<br>
+                        • Conducted practical coding classes in HTML, CSS, JavaScript, and Python, assisting students with
+                        hands-on projects, viva prep, and debugging.<br>
+                        • Implemented robust database solutions, REST APIs, responsive retro/modern newspaper themes, and
+                        automated WhatsApp notification wires.
+                      </p>
+                    </div>
 
-                <!-- Location & Contact Summary -->
-                <div class="resume-section-title">6. Bureau Address & Landmark</div>
-                <div class="small text-secondary">
-                  <strong>Location:</strong> Nagercoil, Kanyakumari District, Tamil Nadu - 629001, India.<br>
-                  <strong>Landmark:</strong> Near Nagercoil Junction / Main Highway.<br>
-                  <strong>Availability:</strong> Open for Full-time Developer Roles, Teaching Mentorships, and Freelance
-                  Contracts.
+                    <!-- Key Projects & Deployments -->
+                    <div class="resume-section-title">4. Key Engineered Projects</div>
+                    <div class="small text-secondary mb-3">
+                      <div class="mb-2">
+                        <strong>• Showcase Broadsheet Gazette:</strong> Vintage-newspaper themed interactive portfolio
+                        engine with dynamic press submission wire, real-time clipping preview, audio feedback, and WhatsApp
+                        dispatches.
+                      </div>
+                      <div class="mb-2">
+                        <strong>• Wedding Chronicle & Ceremony Portal:</strong> Real-time RSVP dispatch system and
+                        celebratory interactive guest interface.
+                      </div>
+                      <div class="mb-2">
+                        <strong>• Fitness Gym & Sports Web App:</strong> High-performance booking, workout catalog, and
+                        dynamic member registration platform.
+                      </div>
+                      <div>
+                        <strong>• Bible Story Interactive Archive:</strong> Rich multimedia educational reading portal with
+                        chapters, audio synthesis, and responsive broadsheet layouts.
+                      </div>
+                    </div>
+
+                    <!-- Education Credentials -->
+                    <div class="resume-section-title">5. Education & Credentials</div>
+                    <div class="small">
+                      <div class="d-flex justify-content-between align-items-baseline mb-1">
+                        <strong>Bachelor's Degree in Computer Science / Application Engineering</strong>
+                        <span class="font-monospace text-muted">Tamil Nadu, India</span>
+                      </div>
+                      <div class="text-secondary">Comprehensive curriculum focused on Data Structures, Web Technologies,
+                        Database Systems, Software Engineering, and Python Programming.</div>
+                    </div>
+
+                    <!-- Location & Contact Summary -->
+                    <div class="resume-section-title">6. Bureau Address & Landmark</div>
+                    <div class="small text-secondary">
+                      <strong>Location:</strong> Nagercoil, Kanyakumari District, Tamil Nadu - 629001, India.<br>
+                      <strong>Landmark:</strong> Near Nagercoil Junction / Main Highway.<br>
+                      <strong>Availability:</strong> Open for Full-time Developer Roles, Teaching Mentorships, and Freelance
+                      Contracts.
+                    </div>
+
+                  </div>
                 </div>
 
               </div>
             </div>
+
             <div class="modal-footer d-flex justify-content-between flex-wrap gap-2">
-              <button type="button" class="btn-press-control" id="btnPrintResumeAction">
-                <i class="bi bi-printer-fill"></i> Print / Save PDF
-              </button>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-press-control"
+                  title="Download Official Resume PDF">
+                  <i class="bi bi-file-earmark-arrow-down-fill"></i> Download PDF
+                </a>
+                <a href="img/POSTER.pdf" target="_blank" rel="noopener" class="btn-press-control"
+                  title="Open Fullscreen PDF in new tab">
+                  <i class="bi bi-box-arrow-up-right"></i> Open Fullscreen
+                </a>
+                <button type="button" class="btn-press-control" id="btnPrintResumeAction"
+                  title="Print Broadsheet Text Dossier">
+                  <i class="bi bi-printer-fill"></i> Print Dossier
+                </button>
+              </div>
               <div class="d-flex gap-2">
                 <a href="https://wa.me/919487851243?text=Hello%20Jebin,%20I%20reviewed%20your%20Resume%20and%20would%20like%20to%20discuss%20an%20opportunity."
                   target="_blank" rel="noopener" class="btn-newspaper-primary">

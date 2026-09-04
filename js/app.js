@@ -326,6 +326,10 @@ class NewspaperSoundEngine {
       console.warn('Audio synthesis error:', e);
     }
   }
+
+  playPaper() {
+    this.playRustle();
+  }
 }
 
 // --------------------------------------------------
@@ -735,20 +739,95 @@ ${message}
   if (printResumeBtn) {
     printResumeBtn.addEventListener('click', () => {
       window.appSound && window.appSound.playBell();
-      window.print();
+      const textTabBtn = document.getElementById('resume-text-tab');
+      if (textTabBtn && window.bootstrap) {
+        const tabInstance = bootstrap.Tab.getOrCreateInstance(textTabBtn);
+        tabInstance.show();
+      }
+      setTimeout(() => {
+        window.print();
+      }, 250);
     });
   }
 
-  const triggerDownloadResumeBtns = document.querySelectorAll('.btn-trigger-download-resume');
-  triggerDownloadResumeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+  // Guaranteed direct click handler for ALL resume modal triggers
+  const resumeModalTriggers = document.querySelectorAll('[data-bs-target="#resumeModal"], .btn-open-resume-modal, a[href="#resumeModal"]');
+  resumeModalTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
       window.appSound && window.appSound.playPaper();
       const resumeModalEl = document.getElementById('resumeModal');
       if (resumeModalEl && window.bootstrap) {
-        const bsModal = bootstrap.Modal.getInstance(resumeModalEl) || new bootstrap.Modal(resumeModalEl);
+        const bsModal = bootstrap.Modal.getOrCreateInstance(resumeModalEl);
         bsModal.show();
         window.showToast && window.showToast('📄 Opening Official Broadsheet Resume & CV...');
       }
     });
   });
+
+  const resumeModalEl = document.getElementById('resumeModal');
+  if (resumeModalEl) {
+    resumeModalEl.addEventListener('show.bs.modal', () => {
+      window.appSound && window.appSound.playPaper();
+    });
+  }
+
+  // --------------------------------------------------
+  // 12. Resume Poster Image Zoom Engine
+  // --------------------------------------------------
+  const posterImg = document.getElementById('resumePosterImg');
+  const btnZoomIn = document.getElementById('btnZoomInResume');
+  const btnZoomOut = document.getElementById('btnZoomOutResume');
+  const btnZoomReset = document.getElementById('btnZoomResetResume');
+  let currentPosterZoom = 1;
+
+  function updatePosterZoom(zoomLevel) {
+    currentPosterZoom = Math.max(0.6, Math.min(2.5, zoomLevel));
+    if (posterImg) {
+      if (currentPosterZoom === 1) {
+        posterImg.style.transform = 'none';
+        posterImg.style.maxWidth = '100%';
+        posterImg.style.cursor = 'zoom-in';
+      } else {
+        posterImg.style.transform = `scale(${currentPosterZoom})`;
+        posterImg.style.transformOrigin = 'top center';
+        posterImg.style.cursor = currentPosterZoom > 1 ? 'zoom-out' : 'zoom-in';
+      }
+    }
+  }
+
+  if (btnZoomIn) {
+    btnZoomIn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.appSound && window.appSound.playKey();
+      updatePosterZoom(currentPosterZoom + 0.25);
+    });
+  }
+
+  if (btnZoomOut) {
+    btnZoomOut.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.appSound && window.appSound.playKey();
+      updatePosterZoom(currentPosterZoom - 0.25);
+    });
+  }
+
+  if (btnZoomReset) {
+    btnZoomReset.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.appSound && window.appSound.playKey();
+      updatePosterZoom(1);
+    });
+  }
+
+  if (posterImg) {
+    posterImg.addEventListener('click', () => {
+      window.appSound && window.appSound.playKey();
+      if (currentPosterZoom === 1) {
+        updatePosterZoom(1.4);
+      } else {
+        updatePosterZoom(1);
+      }
+    });
+  }
 });

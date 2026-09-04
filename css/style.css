@@ -1774,6 +1774,119 @@ select.sound-profile-dropdown option {
   padding: 10px 18px;
 }
 
+/* Resume Tabs & PDF Broadsheet Viewer */
+.resume-nav-tabs {
+  border-bottom: 2px solid var(--border-rule);
+  gap: 6px;
+  width: 100%;
+}
+
+.resume-nav-tabs .nav-item {
+  margin-bottom: -2px;
+}
+
+.resume-nav-tabs .nav-link {
+  font-family: var(--font-subhead);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 8px 16px;
+  background: transparent;
+  transition: all var(--transition-speed);
+}
+
+.resume-nav-tabs .nav-link:hover {
+  color: var(--accent-red);
+  border-color: var(--border-light) var(--border-light) transparent;
+}
+
+.resume-nav-tabs .nav-link.active {
+  color: var(--ink-primary);
+  background: var(--bg-paper);
+  border: 2px solid var(--border-rule);
+  border-bottom: 2px solid var(--bg-paper);
+  font-weight: 800;
+}
+
+.pdf-viewer-toolbar {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-light);
+  border-radius: 2px;
+}
+
+.resume-poster-viewer {
+  width: 100%;
+  max-height: 70vh;
+  min-height: 480px;
+  background: var(--bg-card-alt);
+  border: 2px solid var(--border-rule);
+  box-shadow: var(--shadow-card);
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  position: relative;
+  scrollbar-width: thin;
+}
+
+.resume-poster-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-light);
+  transition: transform 0.2s ease, width 0.2s ease;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.resume-pdf-container {
+  width: 100%;
+  height: 68vh;
+  min-height: 480px;
+  max-height: 760px;
+  background: #2b2b2b;
+  border: 2px solid var(--border-rule);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+}
+
+.resume-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.pdf-fallback-card {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border: 2px dashed var(--border-dashed);
+  margin: 20px;
+}
+
+@media (max-width: 767.98px) {
+  .resume-poster-viewer {
+    max-height: 55vh;
+    min-height: 350px;
+    padding: 8px;
+  }
+  .resume-pdf-container {
+    height: 52vh;
+    min-height: 360px;
+  }
+  .resume-nav-tabs .nav-link {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+}
+
 /* Floating Back to Top Button */
 .btn-back-to-top {
   position: fixed;
@@ -2099,9 +2212,37 @@ select.sound-profile-dropdown option {
   .newspaper-toast,
   .project-filter-bar,
   #upload-project,
-  .modal,
-  .btn-press-control {
+  .modal:not(#resumeModal),
+  .modal-backdrop,
+  .btn-press-control,
+  .pdf-viewer-toolbar,
+  .resume-pdf-container,
+  .resume-nav-tabs,
+  .modal-footer,
+  .btn-close {
     display: none !important;
+  }
+
+  #resumeModal.show {
+    position: static !important;
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  #resumeModal .modal-dialog {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #resumeModal .modal-content {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  #resumeTextPane {
+    display: block !important;
+    opacity: 1 !important;
   }
 
   .newspaper-wrapper {

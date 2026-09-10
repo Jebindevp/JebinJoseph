@@ -104,7 +104,7 @@ const DEFAULT_PROJECTS = [
     categoryLabel: 'Frontend',
     author: 'Jebin',
     date: 'Nov 2025',
-    image: 'img/aa5.jpg',
+    image: 'img/aa12.jpg',
     description: 'UbaaldGym Fitness Portal is a modern, dynamic, and responsive fitness management website designed to provide gym members, fitness enthusiasts, trainers, and administrators with a complete digital platform for managing fitness-related activities. The website combines gym information, membership services, workout programs, trainer details, fitness schedules, online enquiries, membership registration, and dynamic content management within a single platform.',
     fullStory: 'The main objective of the UbaaldGym Fitness Portal is to provide users with an attractive and convenient online fitness experience while helping the gym manage its services and members efficiently. Visitors can explore the gym, learn about available programs, view trainers, check membership plans, explore workout activities, and submit membership or enquiry forms through the website.The portal is designed with a modern fitness-focused interface featuring responsive layouts, attractive animations, interactive cards, smooth scrolling, animated statistics, hover effects, image galleries, and dynamic sections. The website can be accessed smoothly from desktop computers, laptops, tablets, and mobile devices. ',
     tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery'],

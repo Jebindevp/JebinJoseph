@@ -147,6 +147,22 @@ const DEFAULT_PROJECTS = [
     featured: false
   },
   {
+    id: 'proj-11',
+    title: 'Student Details',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack System',
+    author: 'Jebin',
+    date: 'March 2026',
+    image: 'img/aa13.jpg',
+    description: 'Student Details is a modern, responsive, and dynamic web-based management system designed to help educational institutions manage student information efficiently. The system provides a centralized platform for maintaining student records, tracking attendance, managing assigned tasks, and monitoring academic activities.',
+    fullStory: 'The main objective of the project is to simplify the process of managing student details through a single digital platform. Instead of depending on manual registers and separate records, teachers and administrators can maintain student information, record attendance, assign tasks, and monitor student activities in an organized manner.The system allows teachers to view student details and record daily attendance such as present, absent, late, or leave. Attendance information can be maintained based on students, classes, subjects, and dates, making it easier to review attendance history and identify regular attendance patterns.The dashboard provides an overview of important information such as total students, today attendance, absent students, pending tasks, completed tasks, and upcoming deadlines. This helps teachers quickly understand the current academic activities without checking individual records.',
+    tags: ['HTML5',  'CSS3',  'Bootstrap 5' , 'JavaScript' , 'jQuery', 'Python', 'Django', 'Sql', 'API', 'Json'],
+    demoUrl: '#',
+    repoUrl: '#',
+    isUserSubmitted: false,
+    featured: false
+  },
+  {
     id: 'proj-3',
     title: 'SR Indian Computers Portal E-Commerce & Student Management Portal ',
     category: 'fullstack',

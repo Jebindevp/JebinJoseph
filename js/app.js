@@ -733,8 +733,148 @@ ${message}
   }
 
   // --------------------------------------------------
-  // 11. Resume View & Print / PDF Download Actions
+  // 11. Universal Resume PDF & Image Download Engine
   // --------------------------------------------------
+  function base64ToBlob(base64Data, contentType = 'application/pdf') {
+    const byteCharacters = atob(base64Data);
+    const byteArrays = [];
+    const sliceSize = 512;
+
+    for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+      const slice = byteCharacters.slice(offset, offset + sliceSize);
+      const byteNumbers = new Array(slice.length);
+      for (let i = 0; i < slice.length; i++) {
+        byteNumbers[i] = slice.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      byteArrays.push(byteArray);
+    }
+    return new Blob(byteArrays, { type: contentType });
+  }
+
+  // Universal Resume PDF Downloader (Works on file://, http://, https://, Mobile, and Desktop)
+  window.downloadResumePdf = function(filename = 'Jebin_Joseph_Resume.pdf') {
+    window.appSound && window.appSound.playBell();
+    window.showToast && window.showToast('📥 Downloading Jebin Joseph Resume (PDF)...');
+
+    // 1. Instant download via Base64 Blob (Guaranteed 100% offline & local file:// compatibility)
+    try {
+      if (window.JEBIN_RESUME_PDF_B64) {
+        const blob = base64ToBlob(window.JEBIN_RESUME_PDF_B64, 'application/pdf');
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(blobUrl);
+          a.remove();
+        }, 1500);
+        return;
+      }
+    } catch (err) {
+      console.warn('Base64 blob download fallback:', err);
+    }
+
+    // 2. Fetch Blob Download Fallback
+    fetch('img/resume.pdf')
+      .then(res => {
+        if (!res.ok) throw new Error('File fetch failed');
+        return res.blob();
+      })
+      .then(blob => {
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(blobUrl);
+          a.remove();
+        }, 1500);
+      })
+      .catch(() => {
+        // 3. Direct anchor trigger fallback
+        const a = document.createElement('a');
+        a.href = 'img/resume.pdf';
+        a.download = filename;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 1000);
+      });
+  };
+
+  // Universal Resume PDF Open Fullscreen/New Tab
+  window.openResumePdf = function() {
+    window.appSound && window.appSound.playPaper();
+    try {
+      if (window.JEBIN_RESUME_PDF_B64) {
+        const blob = base64ToBlob(window.JEBIN_RESUME_PDF_B64, 'application/pdf');
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank');
+        return;
+      }
+    } catch (e) {
+      console.warn('Base64 open fallback:', e);
+    }
+    window.open('img/resume.pdf', '_blank');
+  };
+
+  // Universal Resume Image Downloader
+  window.downloadResumeImage = function(imgSrc, filename) {
+    window.appSound && window.appSound.playBell();
+    window.showToast && window.showToast('📥 Downloading Resume Image (' + (filename || 'JPG') + ')...');
+
+    fetch(imgSrc)
+      .then(res => {
+        if (!res.ok) throw new Error('Image fetch failed');
+        return res.blob();
+      })
+      .then(blob => {
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = filename || 'Jebin_Joseph_Resume.jpg';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(blobUrl);
+          a.remove();
+        }, 1500);
+      })
+      .catch(() => {
+        const a = document.createElement('a');
+        a.href = imgSrc;
+        a.download = filename || 'Jebin_Joseph_Resume.jpg';
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 1000);
+      });
+  };
+
+  // Attach click events to all resume download elements
+  document.addEventListener('click', (e) => {
+    const downloadTrigger = e.target.closest('[data-action="download-resume-pdf"], .btn-download-resume');
+    if (downloadTrigger) {
+      e.preventDefault();
+      window.downloadResumePdf('Jebin_Joseph_Resume.pdf');
+    }
+
+    const openPdfTrigger = e.target.closest('#btnOpenResumePdf, #btnModalFooterOpenFullscreen');
+    if (openPdfTrigger) {
+      e.preventDefault();
+      window.openResumePdf();
+    }
+  });
+
   const printResumeBtn = document.getElementById('btnPrintResumeAction');
   if (printResumeBtn) {
     printResumeBtn.addEventListener('click', () => {
@@ -773,29 +913,167 @@ ${message}
   }
 
   // --------------------------------------------------
-  // 12. Resume Poster Image Zoom Engine
+  // 12. Resume Visual Viewer & Page Switcher Engine
   // --------------------------------------------------
-  const posterImg = document.getElementById('resumePosterImg');
+  const resumePosterImg = document.getElementById('resumePosterImg');
   const btnZoomIn = document.getElementById('btnZoomInResume');
   const btnZoomOut = document.getElementById('btnZoomOutResume');
   const btnZoomReset = document.getElementById('btnZoomResetResume');
+  const resumeDocTitle = document.getElementById('resumeViewerDocTitle');
+  const resumePageBadge = document.getElementById('resumeViewerPageBadge');
+  const downloadImgBtn = document.getElementById('btnDownloadResumeImg');
+  const modalFooterDownloadImgBtn = document.getElementById('btnModalFooterDownloadImg');
+  const directImgLink = document.getElementById('directImgLink');
+  const btnPrevPage = document.getElementById('btnResumePrevPage');
+  const btnNextPage = document.getElementById('btnResumeNextPage');
+
+  const resumePagesData = {
+    '1': {
+      src: 'img/resume_page_1.jpg',
+      download: 'Jebin_Joseph_Resume_Page1.jpg',
+      docTitle: 'resume.pdf',
+      badge: 'Page 1 of 2',
+      alt: 'Jebin Joseph - Official Resume Page 1'
+    },
+    '2': {
+      src: 'img/resume_page_2.jpg',
+      download: 'Jebin_Joseph_Resume_Page2.jpg',
+      docTitle: 'resume.pdf',
+      badge: 'Page 2 of 2',
+      alt: 'Jebin Joseph - Official Resume Page 2'
+    },
+    'full': {
+      src: 'img/resume_full.jpg',
+      download: 'Jebin_Joseph_Resume_Full.jpg',
+      docTitle: 'resume.pdf',
+      badge: 'Full 2-Page View',
+      alt: 'Jebin Joseph - Full 2-Page Resume'
+    },
+    'poster': {
+      src: 'img/POSTER_page_1.jpg',
+      download: 'Jebin_Joseph_Poster_Flyer.jpg',
+      docTitle: 'POSTER.pdf',
+      badge: 'Poster Flyer',
+      alt: 'Jebin Joseph - Official Poster Flyer'
+    }
+  };
+
+  let activeResumePageKey = '1';
   let currentPosterZoom = 1;
 
   function updatePosterZoom(zoomLevel) {
     currentPosterZoom = Math.max(0.6, Math.min(2.5, zoomLevel));
-    if (posterImg) {
+    if (resumePosterImg) {
       if (currentPosterZoom === 1) {
-        posterImg.style.transform = 'none';
-        posterImg.style.maxWidth = '100%';
-        posterImg.style.cursor = 'zoom-in';
+        resumePosterImg.style.transform = 'none';
+        resumePosterImg.style.maxWidth = '100%';
+        resumePosterImg.style.cursor = 'zoom-in';
       } else {
-        posterImg.style.transform = `scale(${currentPosterZoom})`;
-        posterImg.style.transformOrigin = 'top center';
-        posterImg.style.cursor = currentPosterZoom > 1 ? 'zoom-out' : 'zoom-in';
+        resumePosterImg.style.transform = `scale(${currentPosterZoom})`;
+        resumePosterImg.style.transformOrigin = 'top center';
+        resumePosterImg.style.cursor = currentPosterZoom > 1 ? 'zoom-out' : 'zoom-in';
       }
     }
   }
 
+  function setResumePage(pageKey) {
+    const pageInfo = resumePagesData[pageKey];
+    if (!pageInfo || !resumePosterImg) return;
+
+    activeResumePageKey = pageKey;
+    resumePosterImg.src = pageInfo.src;
+    resumePosterImg.alt = pageInfo.alt;
+
+    if (resumeDocTitle) resumeDocTitle.textContent = pageInfo.docTitle;
+    if (resumePageBadge) resumePageBadge.textContent = pageInfo.badge;
+
+    if (downloadImgBtn) {
+      downloadImgBtn.href = pageInfo.src;
+      downloadImgBtn.download = pageInfo.download;
+    }
+    if (modalFooterDownloadImgBtn) {
+      modalFooterDownloadImgBtn.href = pageInfo.src;
+      modalFooterDownloadImgBtn.download = pageInfo.download;
+    }
+    if (directImgLink) {
+      directImgLink.href = pageInfo.src;
+    }
+
+    // Update active state on page buttons
+    document.querySelectorAll('[data-resume-page]').forEach(btn => {
+      if (btn.getAttribute('data-resume-page') === pageKey) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    // Reset zoom when switching pages
+    updatePosterZoom(1);
+  }
+
+  // Attach click listener for downloading current image
+  if (downloadImgBtn) {
+    downloadImgBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const current = resumePagesData[activeResumePageKey];
+      if (current) {
+        window.downloadResumeImage(current.src, current.download);
+      }
+    });
+  }
+
+  if (modalFooterDownloadImgBtn) {
+    modalFooterDownloadImgBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const current = resumePagesData[activeResumePageKey];
+      if (current) {
+        window.downloadResumeImage(current.src, current.download);
+      }
+    });
+  }
+
+  // Attach listeners to page selection buttons
+  document.querySelectorAll('[data-resume-page]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.appSound && window.appSound.playKey();
+      const targetPage = btn.getAttribute('data-resume-page');
+      setResumePage(targetPage);
+    });
+  });
+
+  // Prev / Next Page Buttons
+  if (btnPrevPage) {
+    btnPrevPage.addEventListener('click', () => {
+      window.appSound && window.appSound.playKey();
+      if (activeResumePageKey === '2') {
+        setResumePage('1');
+      } else if (activeResumePageKey === 'full') {
+        setResumePage('2');
+      } else if (activeResumePageKey === 'poster') {
+        setResumePage('full');
+      } else {
+        setResumePage('1');
+      }
+    });
+  }
+
+  if (btnNextPage) {
+    btnNextPage.addEventListener('click', () => {
+      window.appSound && window.appSound.playKey();
+      if (activeResumePageKey === '1') {
+        setResumePage('2');
+      } else if (activeResumePageKey === '2') {
+        setResumePage('full');
+      } else if (activeResumePageKey === 'full') {
+        setResumePage('poster');
+      } else {
+        setResumePage('1');
+      }
+    });
+  }
+
+  // Zoom controls
   if (btnZoomIn) {
     btnZoomIn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -820,8 +1098,8 @@ ${message}
     });
   }
 
-  if (posterImg) {
-    posterImg.addEventListener('click', () => {
+  if (resumePosterImg) {
+    resumePosterImg.addEventListener('click', () => {
       window.appSound && window.appSound.playKey();
       if (currentPosterZoom === 1) {
         updatePosterZoom(1.4);

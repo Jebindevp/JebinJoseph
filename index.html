@@ -244,8 +244,8 @@
           <!-- Editorial Action Buttons (Resume & Dispatch) -->
           <div class="d-flex flex-wrap gap-3 my-4 align-items-center">
             
-            <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-newspaper-outline"
-              title="Download Official Resume (PDF)">
+            <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-newspaper-outline btn-download-resume"
+              data-action="download-resume-pdf" title="Download Official Resume (PDF)">
               <i class="bi bi-file-earmark-arrow-down-fill"></i> Download Resume
             </a>
             <a href="#projects" class="btn-newspaper-outline" title="Inspect Archived Projects">
@@ -421,8 +421,8 @@
                 <i class="bi bi-telephone-fill"></i>
               </a>
               
-              <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-social-press"
-                title="Download Official Resume (PDF)" aria-label="Download Resume">
+              <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-social-press btn-download-resume"
+                data-action="download-resume-pdf" title="Download Official Resume (PDF)" aria-label="Download Resume">
                 <i class="bi bi-file-earmark-arrow-down-fill"></i>
               </a>
               <a href="https://www.google.com/maps/search/?api=1&query=Nagercoil+Kanyakumari+Tamil+Nadu" target="_blank"
@@ -1696,13 +1696,13 @@
                   CV)
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <a href="#resumeModal" class="btn-newspaper-primary flex-grow-1 justify-content-center"
+                  <a href="#resumeModal" class="btn-newspaper-primary flex-grow-1 justify-content-center btn-open-resume-modal"
                     data-bs-toggle="modal" data-bs-target="#resumeModal">
                     <i class="bi bi-eye-fill"></i> View Resume
                   </a>
-                  <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf"
-                    class="btn-newspaper-outline flex-grow-1 justify-content-center"
-                    title="Download Official Resume (PDF)">
+                  <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                    class="btn-newspaper-outline flex-grow-1 justify-content-center btn-download-resume"
+                    data-action="download-resume-pdf" title="Download Official Resume (PDF)">
                     <i class="bi bi-download"></i> Download Resume
                   </a>
                 </div>
@@ -1743,13 +1743,13 @@
                   <i class="bi bi-telephone-fill"></i>
                 </a>
                 <!-- Resume See Modal -->
-                <a href="#resumeModal" class="btn-social-press" data-bs-toggle="modal" data-bs-target="#resumeModal"
+                <a href="#resumeModal" class="btn-social-press btn-open-resume-modal" data-bs-toggle="modal" data-bs-target="#resumeModal"
                   title="View / Inspect Resume (CV)" aria-label="View Resume">
                   <i class="bi bi-file-earmark-person-fill"></i>
                 </a>
                 <!-- Resume Download -->
-                <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-social-press"
-                  title="Download Resume (PDF)" aria-label="Download Resume">
+                <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-social-press btn-download-resume"
+                  data-action="download-resume-pdf" title="Download Resume (PDF)" aria-label="Download Resume">
                   <i class="bi bi-file-earmark-arrow-down-fill"></i>
                 </a>
                 <!-- Address Landmark -->
@@ -1994,7 +1994,7 @@
                 <li class="nav-item" role="presentation">
                   <button class="nav-link active" id="resume-poster-tab" data-bs-toggle="tab" data-bs-target="#resumePosterPane"
                     type="button" role="tab" aria-controls="resumePosterPane" aria-selected="true">
-                    <i class="bi bi-file-earmark-image-fill text-danger me-1"></i> Official Poster & Resume
+                    <i class="bi bi-file-earmark-image-fill text-danger me-1"></i> Visual Resume & Dossier (Images & PDF)
                   </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -2013,39 +2013,76 @@
                 <div class="tab-pane fade show active" id="resumePosterPane" role="tabpanel" aria-labelledby="resume-poster-tab">
                   <!-- Quick Viewer Toolbar -->
                   <div class="pdf-viewer-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 p-2 border">
-                    <div class="small font-monospace text-secondary">
-                      <i class="bi bi-filetype-pdf text-danger me-1"></i> <strong class="text-dark">POSTER.pdf</strong> (Official Broadsheet Resume)
+                    <div class="small font-monospace text-secondary d-flex align-items-center gap-1 flex-wrap">
+                      <i class="bi bi-filetype-pdf text-danger me-1"></i> <strong class="text-dark" id="resumeViewerDocTitle">RESUME.pdf</strong>
+                      <span class="badge bg-danger text-white ms-1" id="resumeViewerPageBadge">Page 1 of 2</span>
                     </div>
-                    <div class="d-flex gap-2 flex-wrap">
-                      <button type="button" class="btn-press-control btn-sm" id="btnZoomInResume" title="Zoom In">
-                        <i class="bi bi-zoom-in"></i> Zoom In
+                    
+                    <!-- Page Selection Buttons -->
+                    <div class="d-flex gap-1 flex-wrap align-items-center">
+                      <span class="font-monospace small text-muted me-1 d-none d-sm-inline">Pages:</span>
+                      <button type="button" class="btn-press-control btn-sm active" data-resume-page="1" id="btnResumePage1" title="View Resume Page 1">
+                        <i class="bi bi-file-text"></i> Page 1
                       </button>
-                      <button type="button" class="btn-press-control btn-sm" id="btnZoomOutResume" title="Zoom Out">
-                        <i class="bi bi-zoom-out"></i> Zoom Out
+                      <button type="button" class="btn-press-control btn-sm" data-resume-page="2" id="btnResumePage2" title="View Resume Page 2">
+                        <i class="bi bi-file-text"></i> Page 2
                       </button>
-                      <button type="button" class="btn-press-control btn-sm" id="btnZoomResetResume" title="Reset Size">
-                        <i class="bi bi-arrows-angle-contract"></i> Fit
+                      <button type="button" class="btn-press-control btn-sm" data-resume-page="full" id="btnResumePageFull" title="View Combined 2-Page Resume">
+                        <i class="bi bi-file-earmark-spreadsheet"></i> Full
                       </button>
-                      <a href="img/POSTER.pdf" target="_blank" rel="noopener" class="btn-press-control btn-sm"
-                        title="Open Original PDF in New Tab">
+                      <button type="button" class="btn-press-control btn-sm" data-resume-page="poster" id="btnResumePagePoster" title="View Single-Page Poster Flyer">
+                        <i class="bi bi-image"></i> Poster
+                      </button>
+                    </div>
+
+                    <div class="d-flex gap-2 flex-wrap align-items-center">
+                      <div class="btn-group btn-group-sm" role="group" aria-label="Zoom Controls">
+                        <button type="button" class="btn-press-control btn-sm" id="btnZoomInResume" title="Zoom In">
+                          <i class="bi bi-zoom-in"></i> Zoom
+                        </button>
+                        <button type="button" class="btn-press-control btn-sm" id="btnZoomOutResume" title="Zoom Out">
+                          <i class="bi bi-zoom-out"></i>
+                        </button>
+                        <button type="button" class="btn-press-control btn-sm" id="btnZoomResetResume" title="Reset Size to Fit Frame">
+                          <i class="bi bi-arrows-angle-contract"></i> Fit
+                        </button>
+                      </div>
+
+                      <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-sm"
+                        id="btnOpenResumePdf" title="Open Original PDF in New Tab">
                         <i class="bi bi-box-arrow-up-right me-1"></i> Open PDF
                       </a>
-                      <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-press-control btn-sm"
-                        title="Download Original PDF Document">
+                      <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-sm btn-download-resume"
+                        data-action="download-resume-pdf" title="Download Original PDF Document">
                         <i class="bi bi-file-earmark-arrow-down-fill me-1"></i> Download PDF
+                      </a>
+                      <a href="img/resume_page_1.jpg" download="Jebin_Joseph_Resume_Page1.jpg" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-sm"
+                        id="btnDownloadResumeImg" title="Download Current Image View">
+                        <i class="bi bi-file-earmark-image me-1"></i> Download JPG
                       </a>
                     </div>
                   </div>
 
                   <!-- Poster Image Display Frame -->
                   <div class="resume-poster-viewer" id="resumePosterContainer">
-                    <img src="img/POSTER_page_1.jpg" alt="Jebin Joseph - Official Resume Poster" id="resumePosterImg"
-                      class="resume-poster-image img-fluid">
+                    <img src="img/resume_page_1.jpg" alt="Jebin Joseph - Official Resume Page 1" id="resumePosterImg"
+                      class="resume-poster-image img-fluid" loading="lazy">
                   </div>
 
                   <div class="mt-2 d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small font-monospace">
-                    <span><i class="bi bi-info-circle text-primary me-1"></i> Click image or use zoom buttons to inspect credentials.</span>
-                    <span><a href="img/POSTER.pdf" target="_blank" class="text-danger fw-bold text-decoration-underline">Direct PDF Link <i class="bi bi-arrow-up-right-square ms-1"></i></a></span>
+                    <div class="d-flex align-items-center gap-2">
+                      <button type="button" class="btn-press-control btn-sm py-0 px-2" id="btnResumePrevPage" title="Previous Page">
+                        <i class="bi bi-chevron-left"></i> Prev
+                      </button>
+                      <button type="button" class="btn-press-control btn-sm py-0 px-2" id="btnResumeNextPage" title="Next Page">
+                        Next <i class="bi bi-chevron-right"></i>
+                      </button>
+                      <span class="text-secondary"><i class="bi bi-info-circle text-primary me-1"></i> Click image or use zoom buttons to inspect credentials.</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                      <span><a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-danger fw-bold text-decoration-underline">Direct PDF Link <i class="bi bi-arrow-up-right-square ms-1"></i></a></span>
+                      <span><a href="img/resume_page_1.jpg" target="_blank" rel="noopener noreferrer" id="directImgLink" class="text-dark fw-bold text-decoration-underline">Direct JPG View <i class="bi bi-image ms-1"></i></a></span>
+                    </div>
                   </div>
                 </div>
 
@@ -2174,11 +2211,15 @@
 
             <div class="modal-footer d-flex justify-content-between flex-wrap gap-2">
               <div class="d-flex gap-2 flex-wrap">
-                <a href="img/POSTER.pdf" download="Jebin_Joseph_Resume.pdf" class="btn-press-control"
-                  title="Download Official Resume PDF">
+                <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-download-resume"
+                  data-action="download-resume-pdf" title="Download Official Resume PDF">
                   <i class="bi bi-file-earmark-arrow-down-fill"></i> Download PDF
                 </a>
-                <a href="img/POSTER.pdf" target="_blank" rel="noopener" class="btn-press-control"
+                <a href="img/resume_page_1.jpg" download="Jebin_Joseph_Resume_Page1.jpg" target="_blank" rel="noopener noreferrer" class="btn-press-control" id="btnModalFooterDownloadImg"
+                  title="Download Current Resume Page as Image">
+                  <i class="bi bi-file-earmark-image"></i> Download Image
+                </a>
+                <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control" id="btnModalFooterOpenFullscreen"
                   title="Open Fullscreen PDF in new tab">
                   <i class="bi bi-box-arrow-up-right"></i> Open Fullscreen
                 </a>
@@ -2189,7 +2230,7 @@
               </div>
               <div class="d-flex gap-2">
                 <a href="https://wa.me/919487851243?text=Hello%20Jebin,%20I%20reviewed%20your%20Resume%20and%20would%20like%20to%20discuss%20an%20opportunity."
-                  target="_blank" rel="noopener" class="btn-newspaper-primary">
+                  target="_blank" rel="noopener noreferrer" class="btn-newspaper-primary">
                   <i class="bi bi-whatsapp"></i> Chat on WhatsApp
                 </a>
                 <button type="button" class="btn-newspaper-outline" data-bs-dismiss="modal">Close Resume</button>
@@ -2210,6 +2251,9 @@
 
       <!-- Bootstrap 5 JavaScript Bundle -->
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+      <!-- Resume Base64 Offline Data Asset -->
+      <script src="js/resume-data.js"></script>
 
       <!-- Project Manager & Core Application Scripts -->
       <script src="js/projects-manager.js"></script>

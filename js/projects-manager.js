@@ -202,7 +202,7 @@ const DEFAULT_PROJECTS = [
     categoryLabel: 'Frontend',
     author: 'Jebin',
     date: 'Oct 2026',
-    image: 'img/aa14.jpg',
+    image: 'img/aa16.jpg',
     description: 'Smart Parking Static Website is a modern, responsive frontend static website designed for parking facilities to showcase available parking zones, hourly and monthly tariff plans, vehicle safety features, and online slot enquiry options in a clean and user-friendly interface.',
     fullStory: 'The main objective of the Smart Parking Static Website is to provide a clear and reliable digital presence for vehicle parking services. Visitors can explore parking slot categories for two-wheelers, cars, and commercial vehicles, view transparent pricing plans, check facility amenities such as 24/7 CCTV surveillance and EV charging bays, and locate the parking hub easily. Built as a lightweight static frontend using semantic HTML5, CSS3, Bootstrap 5, JavaScript, and jQuery, the website delivers fast page loads, smooth section navigation, interactive pricing tabs, and full responsiveness across desktop, tablet, and mobile screens.',
     tags: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript', 'jQuery'],

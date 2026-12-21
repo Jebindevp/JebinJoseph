@@ -444,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Theme Switcher (Morning Broadsheet / Sepia / Dark)
   // --------------------------------------------------
   const themeButtons = document.querySelectorAll('[data-set-theme]');
-  const currentTheme = localStorage.getItem('newspaper_theme') || 'light';
+  const currentTheme = localStorage.getItem('newspaper_theme') || 'dark';
 
   function applyTheme(themeName) {
     if (themeName === 'light') {
@@ -1106,6 +1106,31 @@ ${message}
       } else {
         updatePosterZoom(1);
       }
+    });
+  }
+
+  // --------------------------------------------------
+  // Smooth Scroll Reveal Animations (IntersectionObserver)
+  // --------------------------------------------------
+  const revealTargets = document.querySelectorAll(
+    '.newspaper-section, .chronicle-item, .service-rate-card, .classified-category-box, .wire-dispatch-card'
+  );
+  if ('IntersectionObserver' in window && revealTargets.length > 0) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-on-scroll');
+      revealObserver.observe(el);
     });
   }
 });

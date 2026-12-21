@@ -9,11 +9,11 @@
     content="An authentic broadsheet newspaper styled portfolio for Jebin Joseph, showcasing full-stack engineering, AI development, projects, academic chronicles, classified skills, and telegram contact.">
   <meta name="author" content="Jebin Joseph">
 
-  <!-- Google Fonts for Authentic Broadsheet Typography -->
+  <!-- Google Fonts for Modern & Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=UnifrakturMaguntia&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet">
 
   <!-- Bootstrap 5 CSS -->
@@ -34,328 +34,197 @@
   <!-- Reading Progress Bar -->
   <div id="readingProgressBar" aria-hidden="true"></div>
 
-  <!-- Newspaper Container -->
+  <!-- Portfolio Container -->
   <div class="newspaper-wrapper">
 
-    <!-- --------------------------------------------------
-         TOP EDITION TOOLBAR & CONTROLS
-         -------------------------------------------------- -->
-    <header class="top-edition-bar" aria-label="Edition Controls and Weather">
-      <div class="edition-meta">
-        <span class="edition-badge"><i class="bi bi-award-fill me-1"></i>JEBIN JOSEPH J P</span>
-        <span id="mastheadCurrentDate"><i class="bi bi-calendar-event me-1"></i> Loading Date...</span>
-        <span id="mastheadIssueNumber" class="d-none d-md-inline font-monospace"><i class="bi bi-journal-text me-1"></i>
-          D/M. 1008 • Y. 2000</span>
-        <span id="mastheadWeather"><i class="bi bi-cloud-sun me-1"></i> 72°F • </span>
-      </div>
+    <!-- Floating Right Social Rail (Desktop) -->
+    <aside class="floating-social-rail" aria-label="Quick Social Links">
+      <a href="https://github.com/Jebindevp" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i
+          class="bi bi-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i
+          class="bi bi-linkedin"></i></a>
+      <a href="https://wa.me/919487851243" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><i
+          class="bi bi-whatsapp"></i></a>
+      <a href="mailto:kmt4543@gmail.com" title="Gmail" aria-label="Gmail"><i class="bi bi-envelope-at-fill"></i></a>
+    </aside>
 
-      <div class="edition-controls">
-        <!-- Theme Switcher -->
-        <div class="btn-group" role="group" aria-label="Newspaper Theme Palette">
-          <button type="button" class="btn-press-control active" data-set-theme="light"
-            title="Morning Broadsheet Light">
-            📰 Morning
-          </button>
-          <button type="button" class="btn-press-control" data-set-theme="sepia" title="Vintage Antique Sepia">
-            📜 Sepia
-          </button>
-          <button type="button" class="btn-press-control" data-set-theme="dark" title="Midnight Press Dark Mode">
-            🌑 Midnight
+    <!-- --------------------------------------------------
+         MODERN TOP NAVBAR (Matching Linear Neon Design Model)
+         -------------------------------------------------- -->
+    <nav class="navbar navbar-expand-lg newspaper-nav-bar" id="newspaperNav" aria-label="Primary Portfolio Navigation">
+      <div class="container-fluid px-2">
+        <a class="navbar-brand jdev-brand fw-bold d-flex flex-column lh-1" href="#home">
+          <span class="d-flex align-items-center gap-1">JDev <span class="brand-code-tag">&lt;/&gt;</span></span>
+          <small class="brand-tagline">Dream • Code • Innovate</small>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <!-- Theme Switcher Pill (Light / Dark) -->
+          <div class="theme-toggle-pill" role="group" aria-label="Theme Switcher">
+            <button type="button" class="btn-press-control" data-set-theme="light" title="Light Sky Theme"
+              aria-label="Light Theme">
+              <i class="bi bi-sun-fill"></i><span class="d-none d-sm-inline">Light</span>
+            </button>
+            <button type="button" class="btn-press-control active" data-set-theme="dark" title="Cosmic Neon Dark Theme"
+              aria-label="Dark Theme">
+              <i class="bi bi-moon-stars-fill"></i><span class="d-none d-sm-inline">Dark</span>
+            </button>
+          </div>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navEditorialMenu"
+            aria-controls="navEditorialMenu" aria-expanded="false" aria-label="Toggle Navigation Menu">
+            <i class="bi bi-list"></i>
           </button>
         </div>
-      </div>
-    </header>
 
-    <!-- --------------------------------------------------
-         NEWSPAPER MASTHEAD
-         -------------------------------------------------- -->
-    <div class="newspaper-masthead">
-      <div class="masthead-sub-top">Dear Hiring Team I'm</div>
-      <h1 class="masthead-title">JEBIN JOSEPH J P</h1>
-      <p class="masthead-motto">"Full-Stack Django Developer, Web Designer, Front-End Creator, and Coding Teacher with a
-        strong interest in building modern, responsive, and user-friendly web applications."</p>
-    </div>
-
-    <!-- Sub-Masthead Direct Coordinates Banner (Mobile, Gmail, Git, Address) -->
-    <div class="issue-info-banner" aria-label="Direct Contact Coordinates">
-      <span class="banner-item">
-        <i class="bi bi-telephone-fill text-danger me-1"></i>
-        <a href="+919487851243" class="banner-link" title="Direct Telephone Wire">+91 94878 51243</a>
-      </span>
-      <span class="banner-bullet d-none d-md-inline" aria-hidden="true">•</span>
-      <span class="banner-item">
-        <i class="bi bi-envelope-at-fill text-danger me-1"></i>
-        <a href="kmt4543@gmail.com" class="banner-link" title="Electronic Mail Dispatch">kmt4543@gmail.com</a>
-      </span>
-      <span class="banner-bullet d-none d-md-inline" aria-hidden="true">•</span>
-      <span class="banner-item">
-        <i class="bi bi-github me-1"></i>
-        <a href="https://github.com/Jebindevp" target="_blank" rel="noopener" class="banner-link"
-          title="GitHub Code Archive">github.com/JebinDevp</a>
-      </span>
-      <span class="banner-bullet d-none d-md-inline" aria-hidden="true">•</span>
-      <span class="banner-item">
-        <i class="bi bi-geo-alt-fill text-danger me-1"></i>
-        <span>Kanya kumari, Tamil Nadu, India</span>
-      </span>
-    </div>
-
-    <!-- --------------------------------------------------
-         BREAKING NEWS TICKER - DEVELOPMENT & WEBSITE CREATION SERVICES
-         -------------------------------------------------- -->
-    <div class="breaking-news-bar" aria-label="Breaking Dispatches Ticker">
-      <div class="ticker-label">
-        <i class="bi bi-lightning-fill"></i> Services Wire
-      </div>
-      <div class="ticker-content-track">
-        <div class="ticker-items">
-          <span> WEBSITE CREATION</span>
-          <span class="ticker-bullet">◆</span>
-          <span>100% RESPONSIVE ARCHITECTURE</span>
-          <span class="ticker-bullet">◆</span>
-          <span>DJANGO FULL-STACK WEB APPLICATIONS</span>
-          <span class="ticker-bullet">◆</span>
-          <span>MS - OFFICE</span>
-          <span class="ticker-bullet">◆</span>
-          <span>CUSTOM BACKEND & API INTEGRATION</span>
-          <span class="ticker-bullet">◆</span>
-          <span>CODING TEACHER</span>
-          <span class="ticker-bullet">◆</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- --------------------------------------------------
-         EDITORIAL NAVIGATION RIBBON
-         -------------------------------------------------- -->
-    <nav class="navbar navbar-expand-lg newspaper-nav-bar" id="newspaperNav" aria-label="Gazette Section Navigation">
-      <div class="container-fluid px-0">
-        <a class="navbar-brand d-lg-none px-3 font-monospace fw-bold" href="#home">THE PAGES</a>
-        <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navEditorialMenu"
-          aria-controls="navEditorialMenu" aria-expanded="false" aria-label="Toggle Section Menu">
-          <i class="bi bi-list"></i> Sections
-        </button>
-
-        <div class="collapse navbar-collapse" id="navEditorialMenu">
-          <ul class="navbar-nav w-100 justify-content-between text-center">
-            <li class="nav-item">
-              <a class="nav-link active" href="#home" title="Section I: Front Page"><i
-                  class="bi bi-house-door me-1"></i> Front Page</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about" title="Section II: Editorial Profile"><i
-                  class="bi bi-person-lines-fill me-1"></i> About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#education" title="Section III: Academic Chronicles"><i
-                  class="bi bi-mortarboard me-1"></i> Education</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#experience" title="Section IV: Workplace Dispatch"><i
-                  class="bi bi-briefcase me-1"></i> Experience</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#skills" title="Section V: Classifieds & Tech Index"><i
-                  class="bi bi-tools me-1"></i> Skills</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects" title="Section VI: Showcase Gazette"><i
-                  class="bi bi-collection me-1"></i> Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-submit-btn" href="#upload-project" title="Section VII: Submit Project to Press"><i
-                  class="bi bi-cloud-arrow-up-fill me-1"></i> Submit Project</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#services" title="Section VIII: Commercial Dispatch"><i
-                  class="bi bi-gear-wide-connected me-1"></i> Services</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact" title="Section IX: Letters to Editor & Telegram"><i
-                  class="bi bi-envelope-paper me-1"></i> Contact</a>
-            </li>
+        <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="navEditorialMenu">
+          <ul class="navbar-nav align-items-lg-center gap-1">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
         </div>
       </div>
     </nav>
 
     <!-- ==================================================
-         SECTION 1: HOME (FRONT PAGE & LEAD STORY)
+         SECTION 1: HERO (MODERN 2-COLUMN PORTFOLIO HERO)
          ================================================== -->
-    <section id="home" class="newspaper-section pt-2">
-      <div class="row g-4">
+    <section id="home" class="newspaper-section hero-modern-section pt-2">
+      <div class="row g-4 align-items-center">
 
-        <!-- Lead Article Main Column (Left / Center) -->
-        <div class="col-lg-8 hero-lead-story">
-          <span class="vintage-stamp mb-2">Dear Hiring Team</span>
-          <h2 class="lead-headline">
-            I am a Full-Stack Django Developer, Web Designer, Front-End Creator, and Coding Teacher
+        <!-- Hero Left Column -->
+        <div class="col-lg-6 hero-lead-story">
+          <span class="vintage-stamp mb-3">Welcome to my Portfolio ✌️</span>
+
+          <h1 class="hero-main-title">
+            Hello, I'm <br>
+            <span class="hero-name-highlight">Jebin Joseph!</span>
+          </h1>
+
+          <h2 class="hero-role-subtitle">
+            Full-Stack Django Developer, Web Designer &amp; Coding Teacher
           </h2>
-          <p class="lead-subheadline">
+
+          <p class="hero-intro-text">
             I specialize in developing web applications with Python and Django, creating engaging front-end designs, and
-            turning creative ideas into practical digital solutions.
+            turning creative ideas into practical digital solutions. I also guide students through hands-on coding
+            classes, web development training, and real-world projects.
           </p>
 
-          <hr class="rule-thin">
-
-          <div class="row g-3">
-            <div class="col-md-7">
-              <p class="drop-cap drop-cap-red article-col-text">
-                I am a Full-Stack Django Developer, Web Designer, Front-End Creator, Coding Teacher, and Digital Skills
-                Trainer, combining strong technical foundations with a passion for clean design, intuitive user
-                experiences, and practical digital solutions.
-
-                My work spans Python, Django, HTML5, CSS3, JavaScript, responsive web design, REST APIs, databases, MS
-                Office, and modern web development practices. From building powerful backend systems and dynamic web
-                applications to crafting pixel-perfect interfaces, I focus on performance, scalability, security,
-                usability, and maintainable code.
-
-                I also help students and individuals develop practical digital skills through coding classes, web
-                development training, MS Office training, online application assistance, and real-world project
-                guidance. I believe the best way to learn technology is by building—turning ideas into projects that can
-                be understood, used, and proudly showcased.
-
-                Whether I am developing a web application, designing a digital experience, creating a student project,
-                teaching programming, helping with online applications, or introducing someone to essential computer
-                skills, I approach every task with patience, precision, creativity, and purpose.
-
-                I believe great technology is where engineering meets creativity—where every interaction feels
-                intentional, every component serves a purpose, and every line of code contributes to a better
-                experience.
-              </p>
-
-            </div>
-
-            <div class="col-md-5">
-              <!-- Lead Story Halftone Photo -->
-              <div class="newspaper-photo-frame">
-                <img src="img/my.jpg" alt="Lead Software Architect at work" class="newspaper-photo-img" loading="lazy">
-                <div class="photo-caption">
-                  <strong>Jebin Joseph J P</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="article-pullquote">
-            "You don’t need to know everything—you just need to keep learning."
-          </div>
-
-          <!-- Editorial Action Buttons (Resume & Dispatch) -->
+          <!-- Hero Action Buttons -->
           <div class="d-flex flex-wrap gap-3 my-4 align-items-center">
-            
-            <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-newspaper-outline btn-download-resume"
-              data-action="download-resume-pdf" title="Download Official Resume (PDF)">
-              <i class="bi bi-file-earmark-arrow-down-fill"></i> Download Resume
+            <a href="#projects" class="btn-newspaper-primary" title="View My Work">
+              View My Work <i class="bi bi-arrow-right"></i>
             </a>
-            <a href="#projects" class="btn-newspaper-outline" title="Inspect Archived Projects">
-              <i class="bi bi-newspaper"></i> Read Projects
+            <a href="#contact" class="btn-newspaper-outline" title="Contact Me">
+              Contact Me <i class="bi bi-envelope"></i>
             </a>
-            <a href="#contact" class="btn-newspaper-outline" title="Send a Direct Message">
-              <i class="bi bi-send-fill"></i> Text Me
+            <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn-newspaper-outline btn-download-resume" data-action="download-resume-pdf"
+              title="Download Official Resume (PDF)">
+              <i class="bi bi-file-earmark-arrow-down-fill"></i> Resume
             </a>
           </div>
 
-          <!-- Market & Portfolio Index Box -->
-          <div class="market-index-box">
-            <div class="market-index-title">
-              <span><i class="bi bi-graph-up-arrow me-1"></i>More Information</span>
-              <span class="text-muted font-monospace">Count</span>
-            </div>
-            <div class="row g-2">
-              <div class="col-6 col-sm-3 stat-item">
-                <div class="stat-num">5+</div>
-                <div class="stat-label">Projects Shipped</div>
-              </div>
-              <div class="col-6 col-sm-3 stat-item">
-                <div class="stat-num">50+</div>
-                <div class="stat-label">Student Studies</div>
-              </div>
-              <div class="col-6 col-sm-3 stat-item">
-                <div class="stat-num">100/100</div>
-                <div class="stat-label">Trust my Work</div>
-              </div>
-              <div class="col-6 col-sm-3 stat-item">
-                <div class="stat-num">∞</div>
-                <div class="stat-label">Code is my Love</div>
-              </div>
-            </div>
+          <!-- Quick Contact Coordinates Strip -->
+          <div class="hero-coords-strip">
+            <a href="tel:+919487851243" class="coord-pill"><i class="bi bi-telephone-fill"></i> +91 94878 51243</a>
+            <a href="mailto:kmt4543@gmail.com" class="coord-pill"><i class="bi bi-envelope-at-fill"></i>
+              kmt4543@gmail.com</a>
+            <a href="https://github.com/Jebindevp" target="_blank" rel="noopener" class="coord-pill"><i
+                class="bi bi-github"></i> GitHub</a>
+            <span class="coord-pill"><i class="bi bi-geo-alt-fill"></i> Kanyakumari, IN</span>
           </div>
-
         </div>
 
-        <!-- Side Column: Hot Off the Wire & Dispatches (Right) -->
-        <div class="col-lg-4 side-wire-column">
+        <!-- Hero Right Column: Neon Linear Ring + Cutout Portrait + Floating Badges -->
+        <div class="col-lg-6">
+          <div class="hero-portrait-stage">
+            <span class="hero-sparkle sparkle-1" aria-hidden="true">✦</span>
+            <span class="hero-sparkle sparkle-2" aria-hidden="true">✦</span>
+            <span class="floating-tech-badge badge-html" title="HTML5" aria-hidden="true"><i
+                class="devicon-html5-plain colored"></i></span>
+            <span class="floating-tech-badge badge-css" title="CSS3" aria-hidden="true"><i
+                class="devicon-css3-plain colored"></i></span>
+            <span class="floating-tech-badge badge-js" title="JavaScript" aria-hidden="true"><i
+                class="devicon-javascript-plain colored"></i></span>
+            <span class="floating-tech-badge badge-py" title="Python" aria-hidden="true"><i
+                class="devicon-python-plain colored"></i></span>
+            <span class="floating-tech-badge badge-code" title="Developer" aria-hidden="true">&lt;/&gt;</span>
 
-          <!-- Wire Dispatch 1 -->
-          <div class="wire-dispatch-card">
-            <span class="text-danger font-monospace fw-bold small text-uppercase"><i class="bi bi-dot"></i> Full-Stack
-              Developer Toolkit</span>
-            <h3 class="wire-heading">
-              <a href="#skills">Essential Tools for the Modern Full-Stack Developer </a>
-            </h3>
-            <p class="small text-secondary mb-2">
-              A modern full-stack developer uses a focused set of tools across frontend, backend, cloud, and AI to
-              build, test, and deploy web applications efficiently.
-            </p>
-            <a href="#skills" class="font-monospace small text-dark fw-bold text-decoration-none">Review Classifieds
-              →</a>
-          </div>
-
-          <hr class="rule-dashed">
-
-          <!-- Wire Dispatch 2 -->
-          <div class="wire-dispatch-card">
-            <span class="text-danger font-monospace fw-bold small text-uppercase"><i class="bi bi-dot"></i> Continuous
-              Learning & Qualifications</span>
-            <h3 class="wire-heading">
-              <a href="#education">Academic & Technical Achievement Record</a>
-            </h3>
-            <p class="small text-secondary mb-2">
-              This section documents collegiate degrees, academic honors, specialized certifications, and ongoing
-              technical scholarship. It serves as a permanent archive of formal education, professional training, and
-              continuous skill development across electrical, plumbing, and software domains.
-            </p>
-            <a href="#education" class="font-monospace small text-dark fw-bold text-decoration-none">Inspect Diplomas
-              →</a>
-          </div>
-
-          <hr class="rule-dashed">
-
-          <!-- Wire Dispatch 3 -->
-          <div class="wire-dispatch-card">
-            <span class="text-danger font-monospace fw-bold small text-uppercase"><i class="bi bi-dot"></i>Services
-              Overview</span>
-            <h3 class="wire-heading">
-              <a href="#services">Editorial & Technical Offerings</a>
-            </h3>
-            <p class="small text-secondary mb-2">
-              Structured training programs in C/C++, Python, HTML/CSS, Bootstrap 5, and Django.
-
-              Custom study materials, question banks, and project-based learning paths for students and technicians.
-              System design guidance for web applications (frontend, backend, database, APIs).
-
-              Advice on technology selection, scalability, security, and deployment strategies.
-            </p>
-            <a href="#services" class="font-monospace small text-dark fw-bold text-decoration-none">View Service Rates
-              →</a>
-          </div>
-
-          <hr class="rule-dashed">
-
-          <!-- Quote of the Day Box -->
-          <div class="p-3 bg-light border border-dark">
-            <div class="font-monospace small fw-bold text-uppercase border-bottom border-dark pb-1 mb-2">
-              <i class="bi bi-quote"></i> Stay Motivated on Your Learning Journey
+            <div class="hero-aura-circle">
+              <img src="img/my_cutout.png" onerror="this.onerror=null;this.src='img/my.jpg';"
+                alt="Jebin Joseph J P - Full-Stack Developer" class="hero-cutout-img" loading="eager">
             </div>
-            <p class="fst-italic small mb-1">
-              "Learning to code is a powerful form of education that builds problem-solving skills, creativity, and
-              career opportunities. For technicians and students balancing work and study, staying motivated is the key
-              to long-term success."
-            </p>
-            <div class="font-monospace small text-end text-muted">— Coding Lover</div>
           </div>
+        </div>
+      </div>
 
+      <!-- Compact Stats Bar -->
+      <div class="market-index-box mt-4">
+        <div class="row g-2">
+          <div class="col-6 col-sm-3 stat-item">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Projects Shipped</div>
+          </div>
+          <div class="col-6 col-sm-3 stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Student Studies</div>
+          </div>
+          <div class="col-6 col-sm-3 stat-item">
+            <div class="stat-num">100/100</div>
+            <div class="stat-label">Trust my Work</div>
+          </div>
+          <div class="col-6 col-sm-3 stat-item">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Code is my Love</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Card Highlights Row (Replaces Side Newspaper Column) -->
+      <div class="row g-3 mt-3">
+        <div class="col-md-4">
+          <div class="wire-dispatch-card h-100">
+            <span class="text-danger small fw-bold text-uppercase"><i class="bi bi-code-slash me-1"></i> Full-Stack
+              Toolkit</span>
+            <h3 class="wire-heading"><a href="#skills">Modern Web Stack</a></h3>
+            <p class="small text-secondary mb-2">
+              Focused tools across frontend, backend, database, and REST APIs to build, test, and deploy web
+              applications efficiently.
+            </p>
+            <a href="#skills" class="small fw-bold text-decoration-none">Explore Skills →</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="wire-dispatch-card h-100">
+            <span class="text-danger small fw-bold text-uppercase"><i class="bi bi-mortarboard-fill me-1"></i>
+              Qualifications</span>
+            <h3 class="wire-heading"><a href="#education">Academic &amp; Training</a></h3>
+            <p class="small text-secondary mb-2">
+              Collegiate diploma, Django full-stack internship, and continuous hands-on technical development across
+              software domains.
+            </p>
+            <a href="#education" class="small fw-bold text-decoration-none">View Education →</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="wire-dispatch-card h-100">
+            <span class="text-danger small fw-bold text-uppercase"><i class="bi bi-lightning-charge-fill me-1"></i>
+              Services</span>
+            <h3 class="wire-heading"><a href="#services">Web &amp; Coding Mentorship</a></h3>
+            <p class="small text-secondary mb-2">
+              Custom websites, full-stack Django apps, C/C++ &amp; Python training, study materials, and project-based
+              guidance.
+            </p>
+            <a href="#services" class="small fw-bold text-decoration-none">View Services →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -363,26 +232,24 @@
     <hr class="rule-double">
 
     <!-- ==================================================
-         SECTION 2: ABOUT (EDITORIAL PROFILE / BEHIND THE PRESS)
+         SECTION 2: ABOUT ME (MODERN BENTO CARD)
          ================================================== -->
     <section id="about" class="newspaper-section">
       <div class="section-editorial-header">
-        <span class="section-section-num">Editorial Feature</span>
-        <h2 class="section-main-heading">Behind The Press: Profile of the Engineer</h2>
+        <span class="section-section-num">About Me</span>
+        <h2 class="section-main-heading">About Me <i class="bi bi-heart-fill text-danger ms-1"
+            style="font-size: 0.78em;"></i></h2>
         <p class="section-deck-subhead">
-          An in-depth journalistic inquiry into the philosophy, development methodology, and architectural principles
-          driving modern digital creations.
+          Developer, Educator, and Builder crafting modern, responsive, and user-friendly digital experiences.
         </p>
-        <div class="section-header-rule">
-          <i class="bi bi-pen-fill section-header-icon"></i>
-        </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-5">
           <!-- Profile Portrait Frame -->
-          <div class="newspaper-photo-frame">
-            <img src="img/my1.png" alt="Lead Developer Portrait" class="newspaper-photo-img" loading="lazy">
+          <div class="newspaper-photo-frame about-aura-frame">
+            <img src="img/my_cutout.png" onerror="this.onerror=null;this.src='img/my.jpg';"
+              alt="Lead Developer Portrait" class="newspaper-photo-img" loading="lazy">
             <div class="photo-caption">
               <strong>Jebin Joseph J P</strong>
             </div>
@@ -420,9 +287,10 @@
                 aria-label="Call Phone">
                 <i class="bi bi-telephone-fill"></i>
               </a>
-              
-              <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-social-press btn-download-resume"
-                data-action="download-resume-pdf" title="Download Official Resume (PDF)" aria-label="Download Resume">
+
+              <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                class="btn-social-press btn-download-resume" data-action="download-resume-pdf"
+                title="Download Official Resume (PDF)" aria-label="Download Resume">
                 <i class="bi bi-file-earmark-arrow-down-fill"></i>
               </a>
               <a href="https://www.google.com/maps/search/?api=1&query=Nagercoil+Kanyakumari+Tamil+Nadu" target="_blank"
@@ -982,12 +850,13 @@
     <hr class="rule-double">
 
     <!-- ==================================================
-         SECTION 6: PROJECTS (SHOWCASE GAZETTE)
+         SECTION 6: PROJECTS (MY PROJECTS SHOWCASE)
          ================================================== -->
     <section id="projects" class="newspaper-section">
       <div class="section-editorial-header">
-        <span class="section-section-num">Project Showcase</span>
-        <h2 class="section-main-heading">Archived Works & Digital Artifacts</h2>
+        <span class="section-section-num">Portfolio</span>
+        <h2 class="section-main-heading">My Projects <i class="bi bi-heart-fill text-danger ms-1"
+            style="font-size: 0.78em;"></i></h2>
         <p class="section-deck-subhead">
           Each project represents the complete development journey—from planning and interface design to frontend and
           backend implementation, database integration, testing, deployment, and delivery.
@@ -1696,7 +1565,8 @@
                   CV)
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <a href="#resumeModal" class="btn-newspaper-primary flex-grow-1 justify-content-center btn-open-resume-modal"
+                  <a href="#resumeModal"
+                    class="btn-newspaper-primary flex-grow-1 justify-content-center btn-open-resume-modal"
                     data-bs-toggle="modal" data-bs-target="#resumeModal">
                     <i class="bi bi-eye-fill"></i> View Resume
                   </a>
@@ -1743,13 +1613,14 @@
                   <i class="bi bi-telephone-fill"></i>
                 </a>
                 <!-- Resume See Modal -->
-                <a href="#resumeModal" class="btn-social-press btn-open-resume-modal" data-bs-toggle="modal" data-bs-target="#resumeModal"
-                  title="View / Inspect Resume (CV)" aria-label="View Resume">
+                <a href="#resumeModal" class="btn-social-press btn-open-resume-modal" data-bs-toggle="modal"
+                  data-bs-target="#resumeModal" title="View / Inspect Resume (CV)" aria-label="View Resume">
                   <i class="bi bi-file-earmark-person-fill"></i>
                 </a>
                 <!-- Resume Download -->
-                <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-social-press btn-download-resume"
-                  data-action="download-resume-pdf" title="Download Resume (PDF)" aria-label="Download Resume">
+                <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                  class="btn-social-press btn-download-resume" data-action="download-resume-pdf"
+                  title="Download Resume (PDF)" aria-label="Download Resume">
                   <i class="bi bi-file-earmark-arrow-down-fill"></i>
                 </a>
                 <!-- Address Landmark -->
@@ -1988,13 +1859,15 @@
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
-              
+
               <!-- Tab Navigation: Poster View & Text Dossier View -->
               <ul class="nav nav-tabs resume-nav-tabs mt-3" id="resumeTabList" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="resume-poster-tab" data-bs-toggle="tab" data-bs-target="#resumePosterPane"
-                    type="button" role="tab" aria-controls="resumePosterPane" aria-selected="true">
-                    <i class="bi bi-file-earmark-image-fill text-danger me-1"></i> Visual Resume & Dossier (Images & PDF)
+                  <button class="nav-link active" id="resume-poster-tab" data-bs-toggle="tab"
+                    data-bs-target="#resumePosterPane" type="button" role="tab" aria-controls="resumePosterPane"
+                    aria-selected="true">
+                    <i class="bi bi-file-earmark-image-fill text-danger me-1"></i> Visual Resume & Dossier (Images &
+                    PDF)
                   </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -2008,29 +1881,36 @@
 
             <div class="modal-body p-3 p-md-4">
               <div class="tab-content" id="resumeTabContent">
-                
+
                 <!-- Tab Pane 1: High-Resolution Poster & Resume Viewer -->
-                <div class="tab-pane fade show active" id="resumePosterPane" role="tabpanel" aria-labelledby="resume-poster-tab">
+                <div class="tab-pane fade show active" id="resumePosterPane" role="tabpanel"
+                  aria-labelledby="resume-poster-tab">
                   <!-- Quick Viewer Toolbar -->
-                  <div class="pdf-viewer-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 p-2 border">
+                  <div
+                    class="pdf-viewer-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 p-2 border">
                     <div class="small font-monospace text-secondary d-flex align-items-center gap-1 flex-wrap">
-                      <i class="bi bi-filetype-pdf text-danger me-1"></i> <strong class="text-dark" id="resumeViewerDocTitle">RESUME.pdf</strong>
+                      <i class="bi bi-filetype-pdf text-danger me-1"></i> <strong class="text-dark"
+                        id="resumeViewerDocTitle">RESUME.pdf</strong>
                       <span class="badge bg-danger text-white ms-1" id="resumeViewerPageBadge">Page 1 of 2</span>
                     </div>
-                    
+
                     <!-- Page Selection Buttons -->
                     <div class="d-flex gap-1 flex-wrap align-items-center">
                       <span class="font-monospace small text-muted me-1 d-none d-sm-inline">Pages:</span>
-                      <button type="button" class="btn-press-control btn-sm active" data-resume-page="1" id="btnResumePage1" title="View Resume Page 1">
+                      <button type="button" class="btn-press-control btn-sm active" data-resume-page="1"
+                        id="btnResumePage1" title="View Resume Page 1">
                         <i class="bi bi-file-text"></i> Page 1
                       </button>
-                      <button type="button" class="btn-press-control btn-sm" data-resume-page="2" id="btnResumePage2" title="View Resume Page 2">
+                      <button type="button" class="btn-press-control btn-sm" data-resume-page="2" id="btnResumePage2"
+                        title="View Resume Page 2">
                         <i class="bi bi-file-text"></i> Page 2
                       </button>
-                      <button type="button" class="btn-press-control btn-sm" data-resume-page="full" id="btnResumePageFull" title="View Combined 2-Page Resume">
+                      <button type="button" class="btn-press-control btn-sm" data-resume-page="full"
+                        id="btnResumePageFull" title="View Combined 2-Page Resume">
                         <i class="bi bi-file-earmark-spreadsheet"></i> Full
                       </button>
-                      <button type="button" class="btn-press-control btn-sm" data-resume-page="poster" id="btnResumePagePoster" title="View Single-Page Poster Flyer">
+                      <button type="button" class="btn-press-control btn-sm" data-resume-page="poster"
+                        id="btnResumePagePoster" title="View Single-Page Poster Flyer">
                         <i class="bi bi-image"></i> Poster
                       </button>
                     </div>
@@ -2043,21 +1923,24 @@
                         <button type="button" class="btn-press-control btn-sm" id="btnZoomOutResume" title="Zoom Out">
                           <i class="bi bi-zoom-out"></i>
                         </button>
-                        <button type="button" class="btn-press-control btn-sm" id="btnZoomResetResume" title="Reset Size to Fit Frame">
+                        <button type="button" class="btn-press-control btn-sm" id="btnZoomResetResume"
+                          title="Reset Size to Fit Frame">
                           <i class="bi bi-arrows-angle-contract"></i> Fit
                         </button>
                       </div>
 
-                      <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-sm"
-                        id="btnOpenResumePdf" title="Open Original PDF in New Tab">
+                      <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="btn-press-control btn-sm" id="btnOpenResumePdf" title="Open Original PDF in New Tab">
                         <i class="bi bi-box-arrow-up-right me-1"></i> Open PDF
                       </a>
-                      <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-sm btn-download-resume"
+                      <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank"
+                        rel="noopener noreferrer" class="btn-press-control btn-sm btn-download-resume"
                         data-action="download-resume-pdf" title="Download Original PDF Document">
                         <i class="bi bi-file-earmark-arrow-down-fill me-1"></i> Download PDF
                       </a>
-                      <a href="img/resume_page_1.jpg" download="Jebin_Joseph_Resume_Page1.jpg" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-sm"
-                        id="btnDownloadResumeImg" title="Download Current Image View">
+                      <a href="img/resume_page_1.jpg" download="Jebin_Joseph_Resume_Page1.jpg" target="_blank"
+                        rel="noopener noreferrer" class="btn-press-control btn-sm" id="btnDownloadResumeImg"
+                        title="Download Current Image View">
                         <i class="bi bi-file-earmark-image me-1"></i> Download JPG
                       </a>
                     </div>
@@ -2069,19 +1952,27 @@
                       class="resume-poster-image img-fluid" loading="lazy">
                   </div>
 
-                  <div class="mt-2 d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small font-monospace">
+                  <div
+                    class="mt-2 d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small font-monospace">
                     <div class="d-flex align-items-center gap-2">
-                      <button type="button" class="btn-press-control btn-sm py-0 px-2" id="btnResumePrevPage" title="Previous Page">
+                      <button type="button" class="btn-press-control btn-sm py-0 px-2" id="btnResumePrevPage"
+                        title="Previous Page">
                         <i class="bi bi-chevron-left"></i> Prev
                       </button>
-                      <button type="button" class="btn-press-control btn-sm py-0 px-2" id="btnResumeNextPage" title="Next Page">
+                      <button type="button" class="btn-press-control btn-sm py-0 px-2" id="btnResumeNextPage"
+                        title="Next Page">
                         Next <i class="bi bi-chevron-right"></i>
                       </button>
-                      <span class="text-secondary"><i class="bi bi-info-circle text-primary me-1"></i> Click image or use zoom buttons to inspect credentials.</span>
+                      <span class="text-secondary"><i class="bi bi-info-circle text-primary me-1"></i> Click image or
+                        use zoom buttons to inspect credentials.</span>
                     </div>
                     <div class="d-flex align-items-center gap-3">
-                      <span><a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-danger fw-bold text-decoration-underline">Direct PDF Link <i class="bi bi-arrow-up-right-square ms-1"></i></a></span>
-                      <span><a href="img/resume_page_1.jpg" target="_blank" rel="noopener noreferrer" id="directImgLink" class="text-dark fw-bold text-decoration-underline">Direct JPG View <i class="bi bi-image ms-1"></i></a></span>
+                      <span><a href="img/resume.pdf" target="_blank" rel="noopener noreferrer"
+                          class="text-danger fw-bold text-decoration-underline">Direct PDF Link <i
+                            class="bi bi-arrow-up-right-square ms-1"></i></a></span>
+                      <span><a href="img/resume_page_1.jpg" target="_blank" rel="noopener noreferrer" id="directImgLink"
+                          class="text-dark fw-bold text-decoration-underline">Direct JPG View <i
+                            class="bi bi-image ms-1"></i></a></span>
                     </div>
                   </div>
                 </div>
@@ -2094,9 +1985,11 @@
                     <div class="resume-header-bar d-flex justify-content-between align-items-start flex-wrap gap-2">
                       <div>
                         <h2 class="font-serif fw-bold h3 mb-1 text-dark">JEBIN JOSEPH</h2>
-                        <div class="font-monospace fw-bold text-danger">Junior Full-Stack Developer & Coding Teacher</div>
+                        <div class="font-monospace fw-bold text-danger">Junior Full-Stack Developer & Coding Teacher
+                        </div>
                         <div class="small text-secondary mt-1">
-                          <i class="bi bi-geo-alt-fill text-danger me-1"></i> Nagercoil, Kanyakumari District, Tamil Nadu -
+                          <i class="bi bi-geo-alt-fill text-danger me-1"></i> Nagercoil, Kanyakumari District, Tamil
+                          Nadu -
                           629001<br>
                           <i class="bi bi-pin-map-fill text-danger me-1"></i> <strong>Landmark:</strong> Near Nagercoil
                           Junction / Main Highway
@@ -2117,9 +2010,11 @@
                     <!-- Professional Summary -->
                     <div class="resume-section-title">1. Professional Summary</div>
                     <p class="font-serif text-secondary small mb-3">
-                      Passionate and versatile Junior Full-Stack Developer & Programming Educator with hands-on expertise
+                      Passionate and versatile Junior Full-Stack Developer & Programming Educator with hands-on
+                      expertise
                       building responsive, high-performance web applications and backend database architectures. Proven
-                      record of developing interactive platforms, modern UI/UX workflows, and mentoring students in coding
+                      record of developing interactive platforms, modern UI/UX workflows, and mentoring students in
+                      coding
                       fundamentals, project execution, and practical problem-solving.
                     </p>
 
@@ -2127,7 +2022,8 @@
                     <div class="resume-section-title">2. Technical Competencies</div>
                     <div class="row g-2 font-monospace small mb-3">
                       <div class="col-md-6">
-                        <strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), React, Bootstrap 5, Responsive Design,
+                        <strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), React, Bootstrap 5, Responsive
+                        Design,
                         CSS Grid & Flexbox.
                       </div>
                       <div class="col-md-6">
@@ -2154,9 +2050,11 @@
                       <p class="small text-secondary mb-1">
                         • Architected and deployed 10+ web applications, school/college academic projects, dynamic shop
                         portals, and bespoke client portfolios.<br>
-                        • Conducted practical coding classes in HTML, CSS, JavaScript, and Python, assisting students with
+                        • Conducted practical coding classes in HTML, CSS, JavaScript, and Python, assisting students
+                        with
                         hands-on projects, viva prep, and debugging.<br>
-                        • Implemented robust database solutions, REST APIs, responsive retro/modern newspaper themes, and
+                        • Implemented robust database solutions, REST APIs, responsive retro/modern newspaper themes,
+                        and
                         automated WhatsApp notification wires.
                       </p>
                     </div>
@@ -2166,7 +2064,8 @@
                     <div class="small text-secondary mb-3">
                       <div class="mb-2">
                         <strong>• Showcase Broadsheet Gazette:</strong> Vintage-newspaper themed interactive portfolio
-                        engine with dynamic press submission wire, real-time clipping preview, audio feedback, and WhatsApp
+                        engine with dynamic press submission wire, real-time clipping preview, audio feedback, and
+                        WhatsApp
                         dispatches.
                       </div>
                       <div class="mb-2">
@@ -2178,7 +2077,8 @@
                         dynamic member registration platform.
                       </div>
                       <div>
-                        <strong>• Bible Story Interactive Archive:</strong> Rich multimedia educational reading portal with
+                        <strong>• Bible Story Interactive Archive:</strong> Rich multimedia educational reading portal
+                        with
                         chapters, audio synthesis, and responsive broadsheet layouts.
                       </div>
                     </div>
@@ -2199,7 +2099,8 @@
                     <div class="small text-secondary">
                       <strong>Location:</strong> Nagercoil, Kanyakumari District, Tamil Nadu - 629001, India.<br>
                       <strong>Landmark:</strong> Near Nagercoil Junction / Main Highway.<br>
-                      <strong>Availability:</strong> Open for Full-time Developer Roles, Teaching Mentorships, and Freelance
+                      <strong>Availability:</strong> Open for Full-time Developer Roles, Teaching Mentorships, and
+                      Freelance
                       Contracts.
                     </div>
 
@@ -2211,16 +2112,18 @@
 
             <div class="modal-footer d-flex justify-content-between flex-wrap gap-2">
               <div class="d-flex gap-2 flex-wrap">
-                <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control btn-download-resume"
-                  data-action="download-resume-pdf" title="Download Official Resume PDF">
+                <a href="img/resume.pdf" download="Jebin_Joseph_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                  class="btn-press-control btn-download-resume" data-action="download-resume-pdf"
+                  title="Download Official Resume PDF">
                   <i class="bi bi-file-earmark-arrow-down-fill"></i> Download PDF
                 </a>
-                <a href="img/resume_page_1.jpg" download="Jebin_Joseph_Resume_Page1.jpg" target="_blank" rel="noopener noreferrer" class="btn-press-control" id="btnModalFooterDownloadImg"
+                <a href="img/resume_page_1.jpg" download="Jebin_Joseph_Resume_Page1.jpg" target="_blank"
+                  rel="noopener noreferrer" class="btn-press-control" id="btnModalFooterDownloadImg"
                   title="Download Current Resume Page as Image">
                   <i class="bi bi-file-earmark-image"></i> Download Image
                 </a>
-                <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control" id="btnModalFooterOpenFullscreen"
-                  title="Open Fullscreen PDF in new tab">
+                <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-press-control"
+                  id="btnModalFooterOpenFullscreen" title="Open Fullscreen PDF in new tab">
                   <i class="bi bi-box-arrow-up-right"></i> Open Fullscreen
                 </a>
                 <button type="button" class="btn-press-control" id="btnPrintResumeAction"

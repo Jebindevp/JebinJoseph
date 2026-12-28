@@ -1605,13 +1605,74 @@ body {
 
 .project-search-box {
   position: relative;
-  min-width: 260px;
+  min-width: 280px;
+  flex: 1 1 280px;
+  max-width: 380px;
 }
 
+.project-search-box .search-icon-pos {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.project-search-box .project-search-input,
 .project-search-box .form-control,
 .project-search-box .press-form-control {
+  width: 100%;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--border-rule);
   border-radius: var(--radius-pill);
-  padding-left: 16px;
+  padding: 9px 38px 9px 40px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all var(--transition-speed);
+  box-shadow: var(--shadow-card);
+}
+
+.project-search-box .project-search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.project-search-box .project-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--accent-glow), 0 0 0 3px var(--accent-red-bg);
+}
+
+.project-search-box:focus-within .search-icon-pos {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.btn-clear-search {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-red-bg);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.btn-clear-search:hover {
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .newspaper-project-card {
